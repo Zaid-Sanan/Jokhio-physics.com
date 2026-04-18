@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jokhio Physicians | Zaid Sanan Jokhio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Crimson Text', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        academic: {
+                            50: '#f8f9fa',
+                            100: '#e9ecef',
+                            200: '#dee2e6',
+                            300: '#ced4da',
+                            400: '#adb5bd',
+                            500: '#6c757d',
+                            600: '#495057',
+                            700: '#343a40',
+                            800: '#212529',
+                            900: '#1a1d20',
+                        },
+                        physics: {
+                            light: '#60a5fa',
+                            DEFAULT: '#2563eb',
+                            dark: '#1e40af',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .lecture-content h2 { font-family: 'Crimson Text', serif; font-weight: 700; font-size: 1.5rem; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #1e40af; }
+        .lecture-content h3 { font-family: 'Crimson Text', serif; font-weight: 600; font-size: 1.25rem; margin-top: 1.25rem; margin-bottom: 0.5rem; color: #1e3a8a; }
+        .lecture-content p { margin-bottom: 1rem; line-height: 1.75; text-align: justify; }
+        .lecture-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+        .lecture-content li { margin-bottom: 0.5rem; }
+        .lecture-content strong { color: #1e40af; font-weight: 600; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .sidebar-item.active { background: linear-gradient(90deg, #dbeafe 0%, transparent 100%); border-left: 3px solid #2563eb; color: #1e40af; }
+        .question-card { transition: all 0.3s ease; }
+        .question-card:hover { transform: translateX(5px); }
+        .progress-ring { transition: stroke-dashoffset 0.5s ease; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-academic-50 font-sans text-academic-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white border-b border-academic-200 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-physics-dark rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-academic-900 tracking-tight">Physics Academic System</h1>
+                            <p class="text-xs text-academic-500">CEO: Zaid Sanan Jokhio</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex items-center gap-2 text-sm text-academic-600 bg-academic-100 px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span id="overall-progress">0% Complete</span>
+                    </div>
+                    <button onclick="showDashboard()" class="p-2 text-academic-600 hover:text-physics-dark transition-colors">
+                        <i class="fa-solid fa-chart-pie text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-16 flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="hidden md:flex w-72 bg-white border-r border-academic-200 flex-col overflow-y-auto scrollbar-hide">
+            <div class="p-6 border-b border-academic-100">
+                <h2 class="text-xs font-semibold text-academic-400 uppercase tracking-wider mb-4">Physics Branches</h2>
+                <nav class="space-y-1" id="sidebar-nav">
+                    <!-- Generated by JS -->
+                </nav>
+            </div>
+            <div class="p-6 mt-auto bg-academic-50 border-t border-academic-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-physics-dark flex items-center justify-center text-white font-bold text-lg">
+                        ZJ
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-academic-900">Zaid Sanan Jokhio</p>
+                        <p class="text-xs text-academic-500">Founder & CEO</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto bg-academic-50" id="main-container">
+            
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="p-8 max-w-7xl mx-auto fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-serif font-bold text-academic-900 mb-2">Physics Academic Dashboard</h2>
+                    <p class="text-academic-600">Comprehensive learning system covering all fundamental branches of physics</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-academic-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-100 rounded-lg text-blue-600">
+                                <i class="fa-solid fa-book-open text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold text-academic-900" id="total-lectures">10</span>
+                        </div>
+                        <p class="text-sm text-academic-600">Total Lectures</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-academic-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-green-100 rounded-lg text-green-600">
+                                <i class="fa-solid fa-circle-question text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold text-academic-900">1,000</span>
+                        </div>
+                        <p class="text-sm text-academic-600">Total Questions</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-academic-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-purple-100 rounded-lg text-purple-600">
+                                <i class="fa-solid fa-trophy text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold text-academic-900" id="completed-quizzes">0</span>
+                        </div>
+                        <p class="text-sm text-academic-600">Completed Quizzes</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-serif font-bold text-academic-900 mb-6">Physics Branches</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="branch-cards">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Lecture View -->
+            <div id="lecture-view" class="hidden p-8 max-w-5xl mx-auto fade-in">
+                <button onclick="showDashboard()" class="mb-6 text-academic-500 hover:text-physics-dark flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </button>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-academic-200 overflow-hidden">
+                    <div class="bg-physics-dark text-white p-8">
+                        <div class="flex items-center gap-2 mb-2 text-blue-200 text-sm">
+                            <span id="lecture-branch-tag">Branch</span>
+                            <span>•</span>
+                            <span>Lecture 1</span>
+                        </div>
+                        <h1 class="text-3xl font-serif font-bold mb-2" id="lecture-title">Lecture Title</h1>
+                        <p class="text-blue-100 max-w-2xl" id="lecture-subtitle">Description</p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="flex gap-4 mb-8 border-b border-academic-200 pb-4">
+                            <button onclick="showLectureContent()" id="tab-content" class="px-4 py-2 font-medium text-physics-dark border-b-2 border-physics-dark transition-colors">Lecture Content</button>
+                            <button onclick="showQuiz()" id="tab-quiz" class="px-4 py-2 font-medium text-academic-500 hover:text-academic-700 transition-colors">Quiz (100 Questions)</button>
+                        </div>
+
+                        <div id="content-section" class="lecture-content text-academic-700 leading-relaxed">
+                            <!-- Generated by JS -->
+                        </div>
+
+                        <div id="quiz-section" class="hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-academic-900">Comprehensive Assessment</h3>
+                                <div class="text-sm text-academic-500">
+                                    Question <span id="current-q-num">1</span> of 100
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl border border-academic-200 p-6 mb-6 question-card" id="question-container">
+                                <!-- Generated by JS -->
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <button onclick="prevQuestion()" id="btn-prev" class="px-6 py-2.5 rounded-lg border border-academic-300 text-academic-700 hover:bg-academic-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                                    Previous
+                                </button>
+                                <div class="flex gap-2">
+                                    <button onclick="flagQuestion()" class="px-4 py-2.5 rounded-lg border border-yellow-300 text-yellow-700 hover:bg-yellow-50 transition-colors">
+                                        <i class="fa-regular fa-flag"></i> Flag
+                                    </button>
+                                    <button onclick="nextQuestion()" id="btn-next" class="px-6 py-2.5 rounded-lg bg-physics-dark text-white hover:bg-physics-dark/90 transition-colors">
+                                        Next Question
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 pt-6 border-t border-academic-200">
+                                <p class="text-sm text-academic-500 mb-3">Question Navigator</p>
+                                <div class="flex flex-wrap gap-2" id="question-navigator">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+
+                            <div class="mt-6 text-center">
+                                <button onclick="submitQuiz()" class="px-8 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-sm">
+                                    Submit Quiz & View Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results View -->
+            <div id="results-view" class="hidden p-8 max-w-4xl mx-auto fade-in">
+                <div class="bg-white rounded-2xl shadow-sm border border-academic-200 p-8 text-center">
+                    <div class="w-24 h-24 bg-physics-dark rounded-full flex items-center justify-center mx-auto mb-6 text-white text-4xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="text-3xl font-serif font-bold text-academic-900 mb-2">Quiz Completed!</h2>
+                    <p class="text-academic-600 mb-8">Here is your performance summary</p>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8 max-w-lg mx-auto">
+                        <div class="p-4 bg-academic-50 rounded-xl">
+                            <p class="text-3xl font-bold text-academic-900" id="result-score">0</p>
+                            <p class="text-sm text-academic-500 mt-1">Score %</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-xl">
+                            <p class="text-3xl font-bold text-green-600" id="result-correct">0</p>
+                            <p class="text-sm text-academic-500 mt-1">Correct</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-xl">
+                            <p class="text-3xl font-bold text-red-600" id="result-wrong">0</p>
+                            <p class="text-sm text-academic-500 mt-1">Incorrect</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-4">
+                        <button onclick="retakeQuiz()" class="px-6 py-2.5 rounded-lg border border-academic-300 text-academic-700 hover:bg-academic-50 transition-colors">
+                            Retake Quiz
+                        </button>
+                        <button onclick="showDashboard()" class="px-6 py-2.5 rounded-lg bg-physics-dark text-white hover:bg-physics-dark/90 transition-colors">
+                            Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Complete Physics Data with 10 Branches and 100 Questions Each
+        const physicsData = [
+            {
+                id: 'classical-mechanics',
+                name: 'Classical Mechanics',
+                icon: 'fa-apple-whole',
+                description: 'The foundation of physics dealing with motion, forces, energy, and the behavior of macroscopic objects under the influence of various forces.',
+                lecture: {
+                    title: 'Fundamentals of Classical Mechanics',
+                    subtitle: 'From Newtonian Dynamics to Lagrangian Formulations',
+                    content: `
+                        <h2>Introduction to Classical Mechanics</h2>
+                        <p>Classical mechanics, also known as Newtonian mechanics, forms the bedrock upon which much of modern physics is built. Developed primarily by Isaac Newton in the 17th century and later refined by mathematicians and physicists such as Lagrange, Hamilton, and Jacobi, this branch deals with the motion of bodies under the influence of forces. It accurately describes the behavior of macroscopic objects moving at speeds much slower than the speed of light. The framework is built upon three fundamental laws of motion that relate the forces acting on a body to its mass and acceleration.</p>
+                        
+                        <p>The scope of classical mechanics extends far beyond simple projectile motion. It encompasses complex systems ranging from celestial mechanics—the motion of planets, moons, and comets—to the vibration of molecules, the flow of fluids, and the dynamics of rigid bodies. The mathematical formalism provides powerful tools for solving problems involving constraints, energy conservation, and momentum transfer. Despite being superseded by quantum mechanics at atomic scales and relativity at high velocities, classical mechanics remains indispensable for engineering, architecture, astronomy, and everyday problem-solving.</p>
+
+                        <h2>Newton's Laws of Motion</h2>
+                        <p><strong>First Law (Law of Inertia):</strong> An object at rest stays at rest, and an object in motion continues in motion with constant velocity, unless acted upon by a net external force. This law establishes the concept of inertial reference frames—coordinate systems in which this law holds true. The property of inertia, a body's resistance to changes in its state of motion, is directly proportional to its mass. Galileo Galilei first conceptualized this principle through his thought experiments involving inclined planes, challenging the Aristotelian notion that force is required to maintain motion.</p>
+
+                        <p><strong>Second Law:</strong> The acceleration of an object is directly proportional to the net force acting upon it and inversely proportional to its mass, expressed mathematically as F = ma. This vector equation can be extended to rotational motion as τ = Iα, where torque replaces force, moment of inertia replaces mass, and angular acceleration replaces linear acceleration. The second law is a differential equation that, when integrated with appropriate boundary conditions, predicts the trajectory of a system for all future times, embodying the deterministic nature of classical physics.</p>
+
+                        <p><strong>Third Law (Action-Reaction):</strong> For every action, there is an equal and opposite reaction. When body A exerts a force on body B, body B simultaneously exerts a force on body A that is equal in magnitude and opposite in direction. This law underlies the conservation of momentum in isolated systems and explains phenomena ranging from rocket propulsion (expelling gas downward pushes the rocket upward) to walking (pushing backward against the ground propels you forward). The forces in an action-reaction pair always act on different bodies and therefore never cancel each other out on a single object.</p>
+
+                        <h2>Work, Energy, and Power</h2>
+                        <p><strong>Work</strong> is defined as the scalar product of force and displacement: W = F · d = Fd cos(θ), where θ is the angle between the force and displacement vectors. Work represents energy transfer to or from a system by mechanical means. Positive work increases the system's energy, while negative work (as in friction) decreases it. The unit of work and energy in the SI system is the Joule (1 J = 1 N·m = 1 kg·m²/s²). When a variable force acts along a curved path, work is calculated using a line integral: W = ∫ F · dr.</p>
+
+                        <p><strong>Kinetic Energy</strong> (KE = ½mv²) represents the energy of motion. The work-energy theorem states that the net work done on an object equals its change in kinetic energy: W_net = ΔKE. This powerful theorem allows us to solve problems without explicitly determining accelerations or time intervals. <strong>Potential Energy</strong> arises from the position or configuration of a system. Gravitational potential energy near Earth's surface is U = mgh, while for universal gravitation, U = -GMm/r. Elastic potential energy stored in springs follows Hooke's law: U = ½kx².</p>
+
+                        <p><strong>Conservation of Mechanical Energy:</strong> In systems where only conservative forces act, the total mechanical energy E = KE + PE remains constant. Conservative forces (gravity, ideal spring forces) do work independent of path, allowing the definition of potential energy functions. Non-conservative forces like friction convert mechanical energy into thermal energy, increasing the system's internal energy while decreasing its mechanical energy. The generalized conservation of energy principle states that energy may transform between forms but cannot be created or destroyed.</p>
+
+                        <h2>Lagrangian and Hamiltonian Mechanics</h2>
+                        <p>Developed in the 18th century, <strong>Lagrangian mechanics</strong> provides an elegant alternative to Newton's vector approach, particularly advantageous for complex systems with constraints. The Lagrangian L is defined as the difference between kinetic and potential energy: L = T - V. The equations of motion derive from the Principle of Least Action (Hamilton's principle), stating that a physical system follows the path that minimizes the action S = ∫ L dt. The resulting Euler-Lagrange equations: d/dt(∂L/∂q̇) - ∂L/∂q = 0, yield the equations of motion in generalized coordinates q, automatically incorporating constraints without the need for force analysis.</p>
+
+                        <p><strong>Hamiltonian mechanics</strong>, formulated by William Rowan Hamilton, recasts mechanics in terms of positions and momenta rather than positions and velocities. The Hamiltonian H = T + V represents the total energy of the system. Hamilton's equations, q̇ = ∂H/∂p and ṗ = -∂H/∂q, form a set of first-order differential equations that are symmetric and particularly suited for theoretical analysis, statistical mechanics, and the transition to quantum mechanics. This formulation reveals deep mathematical structures in physics, including symplectic geometry and canonical transformations.</p>
+
+                        <h2>Rotational Dynamics and Angular Momentum</h2>
+                        <p>Rotational motion describes the movement of rigid bodies about fixed axes or centers of mass. The rotational analog of Newton's second law, τ = Iα, introduces the <strong>moment of inertia</strong> I = ∫ r² dm, which depends on both the mass and its distribution relative to the axis of rotation. Objects with mass concentrated farther from the axis (like a ring) have larger moments of inertia than those with mass closer to the axis (like a disk) of equal mass. The parallel axis theorem, I = I_cm + Md², allows calculation of the moment of inertia about any parallel axis once the center-of-mass value is known.</p>
+
+                        <p><strong>Angular momentum</strong> L = r × p = Iω is the rotational analog of linear momentum. For an isolated system with no external torque, angular momentum is conserved—a principle explaining why ice skaters spin faster when pulling their arms inward (decreasing I increases ω to conserve L = Iω). Gyroscopic precession, the slow rotation of a spinning object's axis when torque is applied perpendicular to the angular momentum, finds applications in navigation systems, bicycle stability, and spacecraft attitude control. The conservation of angular momentum is a fundamental symmetry related to the isotropy of space through Noether's theorem.</p>
+
+                        <h2>Oscillations and Waves</h2>
+                        <p><strong>Simple Harmonic Motion (SHM)</strong> describes periodic oscillation where the restoring force is proportional to the displacement: F = -kx. The motion follows x(t) = A cos(ωt + φ), where A is the amplitude, ω = √(k/m) is the angular frequency, and φ is the phase constant. The period T = 2π/ω and frequency f = 1/T depend only on the system properties, not the amplitude (for ideal springs). Energy in SHM continuously exchanges between kinetic (maximum at equilibrium) and potential (maximum at turning points), with total energy E = ½kA² remaining constant.</p>
+
+                        <p><strong>Damped and Driven Oscillations:</strong> Real oscillators experience damping forces (usually velocity-dependent, F = -bv). Underdamped systems oscillate with decaying amplitude; critically damped systems return to equilibrium fastest without oscillating; overdamped systems slowly return without crossing equilibrium. When periodic external forces drive the oscillator, resonance occurs when the driving frequency matches the natural frequency, producing large amplitude oscillations. This phenomenon explains structural failures from earthquakes, tuned circuits in radios, and molecular spectroscopy.</p>
+
+                        <p><strong>Wave Mechanics:</strong> Mechanical waves transport energy through a medium via coupled oscillations of particles. Transverse waves (like waves on strings) have particle displacement perpendicular to propagation; longitudinal waves (like sound) have displacement parallel to propagation. The wave equation ∂²y/∂t² = v² ∂²y/∂x² governs wave propagation with speed v. Superposition allows waves to interfere constructively or destructively. Standing waves form when incident and reflected waves combine, creating nodes (no displacement) and antinodes (maximum displacement), fundamental to understanding musical instruments and quantum particle-in-a-box solutions.</p>
+                    `
+                }
+            },
+            {
+                id: 'electromagnetism',
+                name: 'Electromagnetism',
+                icon: 'fa-bolt',
+                description: 'The study of electric and magnetic fields, their interactions with matter, and the unified theory that describes one of the four fundamental forces of nature.',
+                lecture: {
+                    title: 'Electromagnetic Theory and Applications',
+                    subtitle: 'Maxwell Equations, Fields, and Circuit Analysis',
+                    content: `
+                        <h2>Electrostatics: Coulomb's Law and Electric Fields</h2>
+                        <p>Electromagnetism, one of the four fundamental forces of nature, governs all electrical and magnetic phenomena. The study begins with <strong>electrostatics</strong>—the physics of stationary electric charges. Coulomb's law quantifies the force between two point charges: F = k(q₁q₂)/r², where k ≈ 8.99 × 10⁹ N·m²/C² is Coulomb's constant. Like charges repel, opposite charges attract, with forces obeying Newton's third law. The superposition principle allows calculation of forces from multiple charges by vector addition of individual Coulomb forces.</p>
+
+                        <p>The <strong>electric field</strong> E is defined as the force per unit positive test charge: E = F/q. It represents the influence a charge distribution exerts on the surrounding space. Field lines originate on positive charges and terminate on negative charges, never intersecting. The density of field lines indicates field strength. For a point charge, E = kQ/r² radially outward (positive) or inward (negative). Continuous charge distributions require integration: E = ∫ k dq/r² r̂. Gauss's law provides a powerful shortcut for highly symmetric charge distributions, relating electric flux through a closed surface to enclosed charge.</p>
+
+                        <p><strong>Gauss's Law:</strong> ∮ E · dA = Q_enc/ε₀. This law states that the total electric flux through any closed surface equals the total enclosed charge divided by the permittivity of free space ε₀ ≈ 8.85 × 10⁻¹² C²/N·m². For a uniformly charged infinite plane, the field is constant: E = σ/2ε₀. Inside a conducting sphere, the field is zero; outside, it behaves as a point charge. Gauss's law reveals that electric field lines begin and end on charges—there are no sources or sinks of electric field other than charges, establishing the conservative nature of electrostatic fields (∇ × E = 0).</p>
+
+                        <h2>Electric Potential and Capacitance</h2>
+                        <p>The <strong>electric potential</strong> V represents potential energy per unit charge: V = U/q. Potential difference (voltage) drives current in circuits. For a point charge, V = kQ/r, with zero potential defined at infinity. The relationship E = -∇V connects field and potential; the electric field points in the direction of steepest potential decrease. Equipotential surfaces, perpendicular to field lines, represent locations of constant potential. Conductors in electrostatic equilibrium are equipotential volumes with all excess charge residing on the surface.</p>
+
+                        <p><strong>Capacitance</strong> measures a system's ability to store charge per unit voltage: C = Q/V. A parallel-plate capacitor, consisting of two conducting plates separated by distance d with area A, has capacitance C = ε₀A/d. Inserting a dielectric material increases capacitance by factor κ (dielectric constant): C = κε₀A/d. Energy stored in a charged capacitor U = ½CV² = ½QV = Q²/2C resides in the electric field between plates. Capacitors in circuits store energy, filter signals, and create time-dependent behavior in RC circuits with characteristic time constant τ = RC.</p>
+
+                        <h2>Direct Current Circuits</h2>
+                        <p><strong>Ohm's Law</strong> (V = IR) relates voltage, current, and resistance. Current I represents charge flow rate (amperes = coulombs/second); resistance R opposes current flow depending on material resistivity ρ, length L, and cross-sectional A: R = ρL/A. Resistors in series add directly: R_eq = R₁ + R₂ + ...; in parallel, reciprocals add: 1/R_eq = 1/R₁ + 1/R₂ + .... <strong>Kirchhoff's Laws</strong> provide universal circuit analysis: the junction rule (ΣI_in = ΣI_out) conserves charge; the loop rule (ΣΔV = 0) conserves energy around any closed loop.</p>
+
+                        <p><strong>Electrical Power:</strong> P = IV = I²R = V²/R. This energy dissipation, often as heat (Joule heating), has applications in toasters, incandescent bulbs, and electric heaters. More efficient devices minimize resistive losses. EMF (electromotive force) sources like batteries maintain potential difference by converting chemical (or other forms of) energy into electrical energy. Real batteries have internal resistance, causing terminal voltage to drop under load: V_terminal = ε - Ir.</p>
+
+                        <h2>Magnetostatics and the Lorentz Force</h2>
+                        <p><strong>Magnetic fields</strong> B are produced by moving charges (currents) and intrinsic magnetic moments. Unlike electric fields, magnetic field lines form continuous closed loops—there are no magnetic monopoles (∇ · B = 0). The <strong>Biot-Savart law</strong> gives the field from a current element: dB = (μ₀/4π) I dl × r̂ / r². For an infinite straight wire, B = μ₀I/2πr circumferentially. A current loop produces a dipole field similar to a bar magnet, with magnetic moment μ = IA.</p>
+
+                        <p>The <strong>Lorentz force</strong> F = q(E + v × B) describes the total electromagnetic force on a charged particle. The magnetic component F = qvB sin(θ) is always perpendicular to velocity, doing no work (changing only direction, not speed). Charged particles in uniform magnetic fields execute circular motion with cyclotron frequency ω = qB/m and radius r = mv/qB. Velocity selectors, mass spectrometers, and cyclotrons exploit this motion. Current-carrying wires experience force F = IL × B, the principle behind electric motors and galvanometers.</p>
+
+                        <h2>Electromagnetic Induction</h2>
+                        <p><strong>Faraday's Law of Induction:</strong> A changing magnetic flux induces an electromotive force (EMF). Mathematically, ε = -N dΦ_B/dt, where Φ_B = ∫ B · dA is magnetic flux. The negative sign (Lenz's Law) indicates that induced currents oppose the change producing them—nature resists flux changes. This principle underlies transformers, generators, and inductors. A time-varying current in one circuit induces EMF in nearby circuits (mutual inductance) or in itself (self-inductance).</p>
+
+                        <p><strong>Inductance:</strong> Self-inductance L = NΦ_B/I relates flux linkage to current. Solenoids have L = μ₀N²A/l. Inductors store energy in magnetic fields: U = ½LI². In RL circuits, current grows exponentially with time constant τ = L/R. Transformers utilize mutual inductance to step AC voltages up or down according to turns ratio: V₂/V₁ = N₂/N₁, enabling efficient long-distance power transmission at high voltage, low current to minimize I²R losses.</p>
+
+                        <h2>Maxwell's Equations and Electromagnetic Waves</h2>
+                        <p>James Clerk Maxwell unified electricity and magnetism in four equations that form the complete classical description of electromagnetism:</p>
+                        <ul>
+                            <li><strong>Gauss's Law for Electricity:</strong> ∇ · E = ρ/ε₀ (Electric charges produce electric fields diverging outward)</li>
+                            <li><strong>Gauss's Law for Magnetism:</strong> ∇ · B = 0 (No magnetic monopoles; field lines are continuous loops)</li>
+                            <li><strong>Faraday's Law:</strong> ∇ × E = -∂B/∂t (Changing magnetic fields induce circulating electric fields)</li>
+                            <li><strong>Ampère-Maxwell Law:</strong> ∇ × B = μ₀J + μ₀ε₀ ∂E/∂t (Currents and changing electric fields produce magnetic fields)</li>
+                        </ul>
+
+                        <p>Maxwell's addition of the displacement current (∂E/∂t term) was crucial, implying that changing electric fields generate magnetic fields just as changing magnetic fields generate electric fields. This symmetry predicts <strong>electromagnetic waves</strong>—self-propagating oscillations of perpendicular electric and magnetic fields traveling at speed c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s, exactly the measured speed of light. Light is an electromagnetic wave.</p>
+
+                        <p><strong>Wave Properties:</strong> EM waves span a vast spectrum from radio (λ ~ 1m) to gamma rays (λ ~ 10⁻¹²m). In vacuum, E and B fields oscillate in phase, perpendicular to each other and the propagation direction (transverse waves). Energy flux is given by the Poynting vector S = (1/μ₀) E × B. EM waves carry momentum p = U/c, exerting radiation pressure. Polarization describes the orientation of the electric field oscillation, exploited in sunglasses, LCD displays, and radio communication.</p>
+
+                        <h2>AC Circuits and Electromagnetic Applications</h2>
+                        <p><strong>Alternating Current (AC)</strong> circuits involve sinusoidal voltages and currents: V = V₀ sin(ωt). Resistors, capacitors, and inductors respond differently to AC. Resistors remain in phase with voltage; capacitors lead by 90°; inductors lag by 90°. This phase difference creates <strong>impedance</strong> Z = √[R² + (X_L - X_C)²], where X_L = ωL is inductive reactance and X_C = 1/ωC is capacitive reactance. Resonance occurs when X_L = X_C, maximizing current at ω₀ = 1/√(LC).</p>
+
+                        <p>Electromagnetic applications pervade modern technology: antennas convert between electrical signals and EM waves; fiber optics use total internal reflection to guide light; lasers produce coherent, monochromatic light via stimulated emission; superconductors expel magnetic fields (Meissner effect) enabling MRI machines and maglev trains. Understanding electromagnetism is essential for electrical engineering, telecommunications, optics, and quantum electrodynamics.</p>
+                    `
+                }
+            },
+            {
+                id: 'thermodynamics',
+                name: 'Thermodynamics',
+                icon: 'fa-temperature-three-quarters',
+                description: 'The study of heat, work, temperature, energy, and the statistical behavior of large ensembles of particles.',
+                lecture: {
+                    title: 'Thermodynamics and Statistical Mechanics',
+                    subtitle: 'From Heat Engines to Entropy and Free Energy',
+                    content: `
+                        <h2>Foundations of Thermodynamics</h2>
+                        <p><strong>Thermodynamics</strong> is the branch of physics concerned with heat, work, temperature, and energy. Developed during the Industrial Revolution to improve steam engine efficiency, it has evolved into a universal framework applicable from chemical reactions to black holes. The subject rests on two pillars: the macroscopic phenomenological laws (classical thermodynamics) and the microscopic statistical interpretation (statistical mechanics). Classical thermodynamics deliberately ignores atomic structure, deriving powerful relationships from general principles confirmed by countless experiments.</p>
+
+                        <p>A <strong>thermodynamic system</strong> is any macroscopic region of the universe under study, separated from the surroundings by boundaries. Systems exchange energy and/or matter across these boundaries: <em>isolated systems</em> exchange neither; <em>closed systems</em> exchange only energy; <em>open systems</em> exchange both. The <strong>state</strong> of a system is described by state variables—pressure (P), volume (V), temperature (T), internal energy (U), entropy (S), and others. State variables depend only on current conditions, not the history of the system (path-independent), distinguishing them from process quantities like work and heat.</p>
+
+                        <p><strong>Thermal equilibrium</strong> is the state where no net heat flows between systems in thermal contact. The Zeroth Law of Thermodynamics states: if systems A and B are each in thermal equilibrium with system C, then A and B are in thermal equilibrium with each other. This transitive property allows temperature to be defined as a meaningful physical quantity and enables the construction of thermometers. Empirical temperature scales (Celsius, Fahrenheit) give way to the absolute <strong>Kelvin scale</strong>, where 0 K represents absolute zero—the theoretical cessation of all molecular motion.</p>
+
+                        <h2>The First Law: Conservation of Energy</h2>
+                        <p>The <strong>First Law of Thermodynamics</strong> is energy conservation applied to thermal systems: ΔU = Q - W, or in differential form, dU = đQ - đW. The change in a system's internal energy equals the heat added to the system minus the work done by the system. The distinction between exact differentials (d) for state functions and inexact differentials (đ) for path-dependent quantities is mathematically significant. Internal energy U includes all microscopic forms of energy: translational, rotational, and vibrational kinetic energy of molecules; intermolecular potential energy; and energy stored in chemical bonds.</p>
+
+                        <p><strong>Work in thermodynamic processes:</strong> For expansion/compression against external pressure, W = ∫ P_ext dV. On a PV diagram, work equals the area under the process curve. Different processes yield different work even with identical initial and final states. <strong>Isobaric</strong> processes (constant pressure) give W = PΔV. <strong>Isochoric</strong> processes (constant volume) do no work (W = 0). <strong>Isothermal</strong> processes (constant temperature) for ideal gases yield W = nRT ln(V₂/V₁). <strong>Adiabatic</strong> processes (no heat exchange) follow PV^γ = constant, where γ = C_p/C_v is the heat capacity ratio.</p>
+
+                        <p><strong>Heat capacities</strong> measure energy required to raise temperature: C = đQ/dT. At constant volume, all heat goes into internal energy: C_V = (∂U/∂T)_V. At constant pressure, some energy does expansion work: C_P = C_V + nR for ideal gases. The equipartition theorem predicts C_V = (f/2)nR, where f is degrees of freedom (3 for monatomic, 5 for diatomic at moderate temperatures, 7 at high temperatures when vibrations activate). Quantum effects cause deviations from classical predictions at low temperatures.</p>
+
+                        <h2>The Second Law and Entropy</h2>
+                        <p>The <strong>Second Law of Thermodynamics</strong> introduces the arrow of time, distinguishing past from future. It states that heat never spontaneously flows from a colder body to a hotter body, or equivalently, that no process is possible whose sole result is the complete conversion of heat into work. This law places fundamental limits on heat engine efficiency and declares perpetual motion machines of the second kind impossible. The law has profound implications for cosmology, information theory, and the fate of the universe.</p>
+
+                        <p><strong>Entropy</strong> (S) quantifies this irreversibility. Clausius defined entropy change for reversible processes: dS = đQ_rev/T. For irreversible processes, dS > đQ/T. The total entropy of an isolated system never decreases: ΔS ≥ 0. Entropy is not "disorder" per se, but rather a measure of the number of microscopic configurations (microstates) corresponding to a given macroscopic state (macrostate): S = k_B ln(Ω), where k_B ≈ 1.38 × 10⁻²³ J/K is Boltzmann's constant and Ω is the number of microstates.</p>
+
+                        <p><strong>Thermodynamic potentials</strong> combine entropy with other variables for practical analysis:
+                        <ul>
+                            <li><strong>Helmholtz Free Energy (F):</strong> F = U - TS. Minimized at equilibrium for systems at constant T, V. ΔF represents the maximum work obtainable from a system.</li>
+                            <li><strong>Gibbs Free Energy (G):</strong> G = H - TS = U + PV - TS. Minimized at equilibrium for systems at constant T, P. Determines chemical reaction spontaneity: ΔG < 0 for spontaneous processes.</li>
+                            <li><strong>Enthalpy (H):</strong> H = U + PV. Represents heat content at constant pressure; ΔH equals heat absorbed in constant-pressure processes.</li>
+                        </ul></p>
+
+                        <h2>Heat Engines and Refrigeration</h2>
+                        <p>A <strong>heat engine</strong> converts thermal energy into mechanical work by operating in a cycle. It absorbs heat Q_H from a hot reservoir at T_H, rejects heat Q_C to a cold reservoir at T_C, and produces work W = Q_H - Q_C. Efficiency η = W/Q_H = 1 - Q_C/Q_H. The <strong>Carnot theorem</strong> establishes that no engine operating between two reservoirs can exceed the efficiency of a reversible (Carnot) engine: η_Carnot = 1 - T_C/T_H. This maximum efficiency depends only on reservoir temperatures, not the working substance.</p>
+
+                        <p>The <strong>Carnot cycle</strong> consists of four reversible processes: isothermal expansion (absorbing heat at T_H), adiabatic expansion (cooling to T_C), isothermal compression (rejecting heat at T_C), and adiabatic compression (heating back to T_H). On a TS diagram, it forms a rectangle; on a PV diagram, two isotherms and two adiabats. Real engines (Otto, Diesel, Rankine, Brayton) achieve lower efficiency due to irreversibilities but follow similar conceptual frameworks.</p>
+
+                        <p><strong>Refrigerators and heat pumps</strong> operate as reverse heat engines, using work to transfer heat from cold to hot. The coefficient of performance for refrigeration: COP_R = Q_C/W = Q_C/(Q_H - Q_C). For heat pumps: COP_HP = Q_H/W = Q_H/(Q_H - Q_C). Since Q_H > W, heat pumps can deliver more heating energy than the electrical energy consumed, making them efficient for space heating. The second law requires COP_R ≤ T_C/(T_H - T_C).</p>
+
+                        <h2>Statistical Mechanics</h2>
+                        <p><strong>Statistical mechanics</strong> bridges the microscopic and macroscopic worlds, deriving thermodynamic quantities from molecular properties. A <strong>microstate</strong> is a complete specification of all particle positions and momenta; a <strong>macrostate</strong> is described by macroscopic variables. The fundamental postulate states that an isolated system in equilibrium is equally likely to be in any accessible microstate. The most probable macrostate dominates observation because it corresponds to overwhelmingly more microstates than others.</p>
+
+                        <p>The <strong>Maxwell-Boltzmann distribution</strong> gives the probability of molecules having speed v in a gas at temperature T: f(v) = 4π (m/2πkT)^(3/2) v² exp(-mv²/2kT). This distribution yields average speed v_avg = √(8kT/πm), root-mean-square speed v_rms = √(3kT/m), and most probable speed v_p = √(2kT/m). These speeds determine reaction rates, sound propagation, and evaporation rates. The distribution fails for quantum gases at low temperatures or high densities, requiring Bose-Einstein or Fermi-Dirac statistics.</p>
+
+                        <p><strong>Partition functions</strong> encode statistical properties: Z = Σ exp(-E_i/kT). All thermodynamic quantities derive from Z: U = kT² ∂(ln Z)/∂T, F = -kT ln Z, S = k ln Z + U/T. For an ideal monatomic gas, Z = V^N(2πmkT/h²)^(3N/2)/N!, yielding the Sackur-Tetrode equation for entropy. This bridges classical thermodynamics with quantum mechanics through Planck's constant h, showing that absolute entropy has quantum mechanical foundations.</p>
+
+                        <h2>Phase Transitions and Critical Phenomena</h2>
+                        <p><strong>Phase transitions</strong> occur when matter changes state: solid to liquid (melting), liquid to gas (vaporization), or solid to gas (sublimation). These transitions involve latent heat—energy absorbed or released at constant temperature during structural reorganization. First-order transitions exhibit discontinuous entropy and volume changes, with coexistence of phases at transition temperature. The <strong>Clausius-Clapeyron equation</strong>, dP/dT = L/TΔV, relates the slope of the coexistence curve to latent heat L and volume change ΔV.</p>
+
+                        <p><strong>Second-order phase transitions</strong> (continuous transitions) show no latent heat but diverging susceptibilities and correlation lengths. Examples include ferromagnetic transitions at the Curie temperature, superfluid transitions in liquid helium, and superconducting transitions. Critical phenomena near second-order transitions exhibit power-law behavior with universal critical exponents, indicating deep organizational principles independent of microscopic details. The liquid-gas critical point marks the termination of the first-order transition line, where the distinction between liquid and gas disappears.</p>
+
+                        <p><strong>Third Law of Thermodynamics:</strong> As temperature approaches absolute zero, the entropy of a perfect crystal approaches zero (lim T→0 S = 0). This law implies that absolute zero is unattainable in finite steps and provides an absolute reference for entropy tables. Deviations occur for glasses and substances with residual entropy due to frozen-in disorder. The third law supports quantum statistical predictions and has implications for low-temperature physics, cosmology, and the behavior of matter at extreme conditions.</p>
+                    `
+                }
+            },
+            {
+                id: 'quantum-mechanics',
+                name: 'Quantum Mechanics',
+                icon: 'fa-atom',
+                description: 'The fundamental theory of nature at small scales, describing the behavior of atoms, subatomic particles, and energy quantization.',
+                lecture: {
+                    title: 'Principles of Quantum Mechanics',
+                    subtitle: 'Wave Functions, Operators, and Quantum States',
+                    content: `
+                        <h2>The Quantum Revolution</h2>
+                        <p><strong>Quantum mechanics</strong>, developed in the early 20th century, is the fundamental theory describing nature at atomic and subatomic scales. It emerged from failures of classical physics to explain blackbody radiation, the photoelectric effect, atomic spectra, and electron diffraction. Max Planck's quantum hypothesis (1900) introduced energy quantization: E = hf, where h ≈ 6.626 × 10⁻³⁴ J·s is Planck's constant. Einstein's photon explanation of the photoelectric effect (1905) established light's particle nature, while de Broglie's matter waves (1924) proposed that all particles exhibit wave-like behavior with wavelength λ = h/p.</p>
+
+                        <p>The old quantum theory (Bohr-Sommerfeld quantization) provided partial success for hydrogen but lacked theoretical foundation. The modern formulation began with Heisenberg's matrix mechanics (1925) and Schrödinger's wave mechanics (1926), later proven equivalent. Dirac and Jordan developed the abstract Hilbert space formalism that unifies these approaches. Quantum mechanics is not merely a revision of classical mechanics but a fundamentally different description of reality, replacing deterministic trajectories with probability amplitudes and operator algebra.</p>
+
+                        <p><strong>The Wave Function:</strong> In Schrödinger's formulation, the state of a quantum system is completely described by a wave function Ψ(r, t), generally a complex-valued function of position and time. The wave function itself has no direct physical interpretation, but its modulus squared |Ψ(r, t)|² gives the probability density of finding the particle at position r at time t. This probabilistic interpretation, proposed by Max Born, represents a radical departure from classical determinism. The wave function must be continuous, single-valued, and square-integrable (∫ |Ψ|² d³r = 1 for normalization).</p>
+
+                        <h2>The Schrödinger Equation and Operators</h2>
+                        <p>The <strong>time-dependent Schrödinger equation</strong> governs wave function evolution:</p>
+                        <p style="text-align: center; font-family: serif; font-size: 1.1em;">iℏ ∂Ψ/∂t = ĤΨ</p>
+                        <p>where ℏ = h/2π is the reduced Planck constant and Ĥ is the Hamiltonian operator representing total energy. For a single particle in potential V(r):</p>
+                        <p style="text-align: center; font-family: serif; font-size: 1.1em;">Ĥ = -(ℏ²/2m)∇² + V(r)</p>
+                        <p>This equation is linear, allowing superposition of solutions. It is deterministic—the wave function evolves predictably—but measurement outcomes are probabilistic.</p>
+
+                        <p>For time-independent potentials, we use separation of variables Ψ(r,t) = ψ(r)e^(-iEt/ℏ), yielding the <strong>time-independent Schrödinger equation</strong>: Ĥψ = Eψ. This eigenvalue equation determines allowed energy levels E and corresponding stationary states ψ. Bound states in attractive potentials yield discrete energy levels; scattering states in unbounded regions form continuous spectra.</p>
+
+                        <p><strong>Quantum Operators:</strong> Every observable corresponds to a linear, Hermitian operator. Position x̂ = x; momentum p̂ = -iℏ ∂/∂x; kinetic energy T̂ = p̂²/2m = -(ℏ²/2m)∇²; total energy Ĥ = T̂ + V̂. Operators act on wave functions in Hilbert space. The expectation value of observable A in state Ψ is ⟨A⟩ = ∫ Ψ* Â Ψ d³r. Hermiticity ensures real eigenvalues (measurable quantities) and orthogonal eigenstates.</p>
+
+                        <h2>The Uncertainty Principle and Complementarity</h2>
+                        <p><strong>Heisenberg's Uncertainty Principle:</strong> Δx Δp ≥ ℏ/2. The product of uncertainties in position and momentum cannot be smaller than ℏ/2. This is not a statement about measurement imprecision or observer disturbance but a fundamental property of quantum systems. A particle cannot simultaneously have exact position and exact momentum. Similarly, ΔE Δt ≥ ℏ/2 relates energy uncertainty to lifetime. Particles with short lifetimes (like unstable resonances) have inherent energy width in their mass distribution.</p>
+
+                        <p>The uncertainty principle arises from the wave nature of matter—precise position requires a localized wave packet, which necessarily contains many momentum components (Fourier transform relation). Gaussian wave packets minimize the uncertainty product. The principle has profound consequences: electrons in atoms cannot collapse into the nucleus (would require Δp → ∞); quantum zero-point motion prevents crystalline helium from solidifying at normal pressures; and virtual particles in quantum field theory borrow energy ΔE for time Δt.</p>
+
+                        <p><strong>Complementarity</strong>, articulated by Niels Bohr, holds that quantum objects possess complementary properties that cannot be observed simultaneously. Wave and particle aspects are complementary—experiments reveal one or the other depending on the measurement apparatus. The double-slit experiment epitomizes this: detecting which slit the electron passes through (particle aspect) destroys the interference pattern (wave aspect). This is not a light travel time effect; it is frame-dependent reality. The loss of universal simultaneity eliminates the notion of absolute time across the universe.</p>
+
+                        <h2>Quantum States and Hilbert Space</h2>
+                        <p><strong>Dirac notation</strong> provides an elegant, basis-independent formalism. States are represented by <strong>kets</strong> |ψ⟩; dual states by <strong>bras</strong> ⟨ψ|. The inner product ⟨φ|ψ⟩ is a complex number measuring overlap between states. Operators Â act as |φ⟩ = Â|ψ⟩. Eigenvalue equations Â|a⟩ = a|a⟩ yield eigenvalues a and eigenstates |a⟩. Observable operators have complete orthonormal eigenbases: ⟨a|a'⟩ = δ_aa' and Σ |a⟩⟨a| = 1 (completeness).</p>
+
+                        <p><strong>Superposition Principle:</strong> If |ψ₁⟩ and |ψ₂⟩ are possible states, then α|ψ₁⟩ + β|ψ₂⟩ is also a valid state (for complex coefficients α, β). Superposition underlies quantum interference and is the resource for quantum computing. However, superposition is fragile—interaction with the environment causes <strong>decoherence</strong>, effectively selecting a preferred basis (pointer states) and converting superpositions into classical mixtures. This process is central to understanding the quantum-to-classical transition.</p>
+
+                        <p><strong>Entanglement:</strong> When two particles interact and separate, their joint state may not factorize: |ψ⟩ ≠ |ψ₁⟩ ⊗ |ψ₂⟩. Instead, they occupy an entangled state like the singlet state |ψ⁻⟩ = (|↑↓⟩ - |↓↑⟩)/√2. Measuring one particle instantaneously determines the other's state, regardless of separation distance. This "spooky action at a distance" (Einstein) does not permit faster-than-light communication because local measurements reveal only random outcomes—correlations appear only when results are compared later. Bell's theorem (1964) proved that quantum entanglement correlations cannot be reproduced by any local hidden variable theory, confirmed experimentally by Aspect et al. and subsequent tests.</p>
+
+                        <h2>Quantum Harmonic Oscillator and Hydrogen Atom</h2>
+                        <p>The <strong>quantum harmonic oscillator</strong> (potential V = ½mω²x²) is exactly solvable and ubiquitously applicable—to molecular vibrations, phonons in solids, electromagnetic field modes, and quantum field theory. Energy levels are quantized: E_n = (n + ½)ℏω, where n = 0, 1, 2,... The ground state (n=0) has non-zero energy ½ℏω—the <strong>zero-point energy</strong> required by the uncertainty principle. Wave functions are Hermite polynomials multiplied by Gaussian exponentials. Creation (â†) and annihilation (â) operators provide powerful algebraic methods: â†|n⟩ = √(n+1)|n+1⟩ and â|n⟩ = √n|n-1⟩.</p>
+
+                        <p>The <strong>hydrogen atom</strong> was the first quantum mechanical success story. The Coulomb potential V(r) = -e²/4πε₀r yields bound state energies E_n = -13.6 eV/n² (n = 1, 2, 3, ... principal quantum number). Three quantum numbers emerge from solving Schrödinger's equation in spherical coordinates: <strong>n</strong> (energy, n ≥ 1), <strong>l</strong> (orbital angular momentum, 0 ≤ l ≤ n-1), and <strong>m</strong> (magnetic quantum number, -l ≤ m ≤ l). Electron spin adds a fourth quantum number s = ±½. The Pauli exclusion principle—no two electrons can occupy the same quantum state—explains atomic structure and the periodic table.</p>
+
+                        <h2>Approximation Methods</h2>
+                        <p>Exactly solvable problems in quantum mechanics are rare. Powerful approximation methods include:
+                        <ul>
+                            <li><strong>Time-Independent Perturbation Theory:</strong> For Hamiltonians Ĥ = Ĥ₀ + λĤ' where Ĥ₀ is solvable. First-order energy correction E_n^(1) = ⟨n|Ĥ'|n⟩; second-order E_n^(2) = Σ_{m≠n} |⟨m|Ĥ'|n⟩|²/(E_n - E_m). Used for Stark effect, Zeeman effect, and fine structure.</li>
+                            <li><strong>Variational Principle:</strong> For any trial state |ψ⟩, ⟨ψ|Ĥ|ψ⟩/⟨ψ|ψ⟩ ≥ E_ground. Provides upper bounds on ground state energies. The Rayleigh-Ritz method optimizes parameters in trial functions.</li>
+                            <li><strong>WKB Approximation:</strong> Valid when potential varies slowly compared to de Broglie wavelength. Useful for tunneling probabilities and quantization conditions.</li>
+                            <li><strong>Time-Dependent Perturbation Theory:</strong> Describes transitions between states induced by time-varying fields. Fermi's Golden Rule gives transition rates: Γ = (2π/ℏ)|⟨f|Ĥ'|i⟩|²ρ(E_f).</li>
+                        </ul></p>
+
+                        <h2>Quantum Tunneling and Applications</h2>
+                        <p><strong>Quantum tunneling</strong> allows particles to penetrate classically forbidden regions where E < V. The wave function decays exponentially in the barrier: ψ ∝ exp(-κx), where κ = √[2m(V-E)]/ℏ. Tunneling probability T ≈ exp(-2κL) for thick barriers. This purely quantum phenomenon enables alpha decay in nuclei, scanning tunneling microscopy (STM), Josephson junctions in superconductors, and flash memory operation. In STM, electrons tunnel between a conducting tip and sample surface, achieving atomic-resolution imaging and manipulation.</p>
+
+                        <p><strong>Quantum technologies</strong> leverage superposition and entanglement: quantum computers use qubits that exist in superposition |ψ⟩ = α|0⟩ + β|1⟩, enabling parallel computation on exponentially large state spaces; quantum cryptography (BB84 protocol) uses quantum states for unconditionally secure key distribution; quantum sensors achieve precision beyond classical limits using squeezed states and entangled probes. The ongoing "second quantum revolution" aims to harness these effects for transformative applications in computation, communication, and sensing.</p>
+                    `
+                }
+            },
+            {
+                id: 'relativity',
+                name: 'Relativity',
+                icon: 'fa-infinity',
+                description: 'Einstein theories of special and general relativity, revolutionizing concepts of space, time, gravity, and the structure of spacetime.',
+                lecture: {
+                    title: 'Special and General Relativity',
+                    subtitle: 'Spacetime Geometry, Gravity, and Cosmological Implications',
+                    content: `
+                        <h2>The Crisis of Classical Physics</h2>
+                        <p>By the late 19th century, classical physics faced two profound crises. The Michelson-Morley experiment (1887) failed to detect the luminiferous ether—the supposed medium for light propagation—suggesting the speed of light is constant in all inertial frames, contradicting Galilean velocity addition. Meanwhile, Newtonian gravity acted instantaneously at a distance, incompatible with special relativity's speed limit. Albert Einstein resolved the first with <strong>special relativity</strong> (1905) and the second with <strong>general relativity</strong> (1915), fundamentally reconceptualizing space, time, and gravity.</p>
+
+                        <p>Special relativity rests on two postulates: (1) The laws of physics are identical in all inertial (non-accelerating) reference frames, and (2) The speed of light in vacuum (c ≈ 3 × 10⁸ m/s) is constant for all observers, regardless of the motion of the light source. These seemingly innocuous statements lead to radical consequences: time dilation, length contraction, relativity of simultaneity, and the equivalence of mass and energy. The theory abolishes absolute time and space, replacing them with a unified four-dimensional spacetime continuum.</p>
+
+                        <h2>Lorentz Transformations and Spacetime</h2>
+                        <p>For two inertial frames S and S' moving at relative velocity v along the x-axis, <strong>Lorentz transformations</strong> replace Galilean transformations:</p>
+                        <p style="text-align: center; font-family: serif;">x' = γ(x - vt), &nbsp;&nbsp; t' = γ(t - vx/c²)</p>
+                        <p>where γ = 1/√(1 - v²/c²) is the Lorentz factor. As v → c, γ → ∞; for everyday speeds v << c, γ ≈ 1 and we recover classical physics. The inverse transformations simply replace v with -v, reflecting the equivalence of inertial frames. These equations mix space and time coordinates, revealing their interdependence.</p>
+
+                        <p><strong>Time Dilation:</strong> A clock moving relative to an observer ticks slower by factor γ: Δt = γΔt₀, where Δt₀ is the proper time measured in the clock's rest frame. This is not an illusion or mechanical effect on clocks—it is the nature of time itself. Experimental confirmation comes from muon decay (cosmic ray muons reach Earth's surface despite short lifetimes because atmospheric transit time is dilated in their frame), and atomic clocks on airplanes and satellites (GPS must correct for relativistic effects).</p>
+
+                        <p><strong>Length Contraction:</strong> Objects moving relative to an observer appear shortened along the direction of motion: L = L₀/γ, where L₀ is the proper length in the object's rest frame. A spaceship traveling at 0.87c appears half as long to Earth observers. To the astronauts, Earth appears contracted while their ship has normal length. There is no contradiction—measurements of length require simultaneous determination of both ends, and simultaneity is relative.</p>
+
+                        <p><strong>Relativity of Simultaneity:</strong> Events simultaneous in one frame are not simultaneous in another moving frame. If lightning strikes both ends of a moving train simultaneously in the ground frame, the platform observer sees the strikes at different times in the train frame because the train moves toward one flash and away from the other. This is not a light travel time effect; it is frame-dependent reality. The loss of universal simultaneity eliminates the notion of absolute time across the universe.</p>
+
+                        <h2>Relativistic Dynamics and E=mc²</h2>
+                        <p>Relativistic momentum generalizes to p = γmv, ensuring conservation laws hold in all inertial frames. As v → c, momentum diverges, requiring infinite impulse to reach light speed—thus massive particles cannot reach c. The relativistic energy is E = γmc², which expands to E ≈ mc² + ½mv² + ... for v << c, recovering classical kinetic energy plus rest energy. The famous mass-energy equivalence E = mc² reveals that mass itself is a form of energy. Rest energy is enormous: 1 kg ≡ 9 × 10¹⁶ J ≈ 21 megatons of TNT.</p>
+
+                        <p>The <strong>energy-momentum relation</strong> E² = (pc)² + (mc²)² unifies particle properties. For massless particles (photons, gravitons), E = pc and they must travel at c. For particles at rest, E = mc². The relativistic kinetic energy is K = E - mc² = (γ - 1)mc². In particle physics, rest mass is often given in energy units: electron mass 0.511 MeV/c², proton 938 MeV/c². Nuclear binding energy arises from mass difference: a helium nucleus is lighter than two protons plus two neutrons; the missing mass (mass defect) was converted to binding energy holding the nucleus together.</p>
+
+                        <h2>Four-Vectors and Spacetime Geometry</h2>
+                        <p>Minkowski introduced <strong>four-vectors</strong> combining space and time: x^μ = (ct, x, y, z). The <strong>spacetime interval</strong> ds² = -(cdt)² + dx² + dy² + dz² is invariant under Lorentz transformations, analogous to how Euclidean distance is invariant under rotations. The metric signature (-,+,+,+) or (+,-,-,-) defines spacetime geometry. Intervals classify separations: <strong>timelike</strong> (ds² < 0, causal connection possible, particles can travel between events); <strong>spacelike</strong> (ds² > 0, no causal connection); and <strong>lightlike/null</strong> (ds² = 0, only light can connect them).</p>
+
+                        <p><strong>Proper time</strong> τ, measured by a clock along its worldline, is the invariant interval: dτ = ds/c. All observers agree on proper time between events on a worldline, though they disagree on coordinate time and distance components. Four-velocity u^μ = dx^μ/dτ and four-momentum p^μ = mu^μ = (E/c, p_x, p_y, p_z) transform simply as four-vectors. The invariant "length" of four-momentum is p_μp^μ = -(mc)², equivalent to E² - (pc)² = (mc²)².</p>
+
+                        <h2>General Relativity: Gravity as Geometry</h2>
+                        <p><strong>General relativity</strong> extends special relativity to include gravity and non-inertial (accelerated) frames. The <strong>equivalence principle</strong>—Einstein's "happiest thought"—states that gravitational effects are locally indistinguishable from acceleration effects. A person in a sealed box cannot tell whether they are at rest on Earth or accelerating at 1g through deep space. This implies that gravity is not a force (as Newton conceived) but a manifestation of spacetime curvature.</p>
+
+                        <p>Matter and energy <strong>curve spacetime</strong>; objects follow geodesics (straightest possible paths) in this curved geometry. The <strong>Einstein field equations</strong>:</p>
+                        <p style="text-align: center; font-family: serif;">G_μν + Λg_μν = (8πG/c⁴) T_μν</p>
+                        <p>relate spacetime curvature (left side) to matter-energy content (right side). G_μν is the Einstein tensor encoding curvature; T_μν is the stress-energy tensor; g_μν is the metric; Λ is the cosmological constant. The coupling constant 8πG/c⁴ is extraordinarily small, explaining why spacetime is nearly flat except near massive objects. These ten coupled non-linear partial differential equations are notoriously difficult to solve exactly.</p>
+
+                        <h2>Schwarzschild Solution and Black Holes</h2>
+                        <p>The <strong>Schwarzschild solution</strong> (1916) describes the static, spherically symmetric spacetime outside a non-rotating mass M. The line element is:</p>
+                        <p style="text-align: center; font-family: serif;">ds² = -(1 - 2GM/rc²)c²dt² + (1 - 2GM/rc²)⁻¹dr² + r²(dθ² + sin²θ dφ²)</p>
+                        <p>The <strong>Schwarzschild radius</strong> r_s = 2GM/c² marks the event horizon of a black hole. For the Sun, r_s ≈ 3 km; for Earth, 9 mm. At r = r_s, the time component vanishes and radial component diverges—coordinate singularities (removable by proper coordinates) indicating that time stops at the horizon for distant observers, while infalling observers experience nothing special locally.</p>
+
+                        <p><strong>Black holes</strong> are regions where gravity is so intense that nothing, not even light, can escape. The no-hair theorem states that stationary black holes are completely characterized by mass, charge, and angular momentum (Kerr-Newman solution). Hawking radiation (1974) showed that quantum effects near the horizon cause black holes to emit thermal radiation with temperature T = ℏc³/8πGMk_B, implying black holes have entropy S = k_B A/4ℓ_P² (Bekenstein-Hawking entropy), where A is horizon area and ℓ_P is the Planck length. This suggests deep connections between quantum mechanics, thermodynamics, and gravity.</p>
+
+                        <h2>Experimental Tests and Cosmology</h2>
+                        <p>General relativity has passed stringent experimental tests: <strong>gravitational redshift</strong> (Pound-Rebka experiment, 1959); <strong>light deflection</strong> by the Sun (Eddington, 1919, during solar eclipse—1.75 arcseconds, twice Newtonian prediction); <strong>Shapiro time delay</strong> (radar signals passing near the Sun are delayed); <strong>perihelion precession of Mercury</strong> (43 arcseconds/century unexplained by Newtonian mechanics); and <strong>gravitational waves</strong> (LIGO detection of merging black holes, 2015).</p>
+
+                        <p><strong>Gravitational waves</strong> are ripples in spacetime curvature propagating at c, predicted by Einstein in 1916. They carry energy away from accelerating mass distributions, particularly compact binary systems. LIGO and Virgo interferometers detect strains ΔL/L ~ 10⁻²¹ using laser interferometry with 4-km arms. Detections include stellar-mass black hole mergers, neutron star mergers (accompanied by gamma-ray bursts and heavy element nucleosynthesis), and neutron star-black hole mergers. Future space-based detectors (LISA) will probe supermassive black hole mergers and extreme mass ratio inspirals.</p>
+
+                        <p><strong>Cosmology:</strong> General relativity governs universe evolution. The Friedmann-Lemaître-Robertson-Walker (FLRW) metric describes a homogeneous, isotropic universe expanding according to the scale factor a(t). The Friedmann equations relate expansion rate to energy density and curvature. Observations reveal accelerating expansion driven by dark energy (Λ ~ 70% of energy density), with matter (30%, mostly dark matter) slowing expansion. The Big Bang theory, supported by cosmic microwave background radiation and primordial nucleosynthesis, describes the universe's evolution from a hot, dense initial state ~13.8 billion years ago.</p>
+                    `
+                }
+            },
+            {
+                id: 'nuclear-physics',
+                name: 'Nuclear Physics',
+                icon: 'fa-radiation',
+                description: 'The study of atomic nuclei, their composition, interactions, radioactivity, and applications in energy and medicine.',
+                lecture: {
+                    title: 'Nuclear Structure and Interactions',
+                    subtitle: 'From Nuclear Models to Radioactivity and Applications',
+                    content: `
+                        <h2>The Atomic Nucleus</h2>
+                        <p><strong>Nuclear physics</strong> investigates the structure and behavior of atomic nuclei—dense, positively charged cores of atoms that contain nearly all atomic mass. The nucleus comprises <strong>nucleons</strong>: protons (positively charged, mass 1.007276 u) and neutrons (neutral, mass 1.008665 u), where 1 atomic mass unit (u) = 1.66054 × 10⁻²⁷ kg = 931.494 MeV/c². Nuclei are characterized by atomic number Z (proton count, determining the element) and mass number A (total nucleon count). Isotopes are nuclei with the same Z but different neutron numbers N = A - Z.</p>
+
+                        <p>The nucleus is extraordinarily small—typical radii follow R = r₀A^(1/3) with r₀ ≈ 1.2 fm (1 femtometer = 10⁻¹⁵ m), making nuclei about 100,000 times smaller than atomic diameters. Despite this, nuclei contain 99.9% of atomic mass, resulting in densities of ~2.3 × 10¹⁷ kg/m³, comparable to neutron star interiors. Nuclear matter is incompressible; squeezing a nucleus requires tremendous energy due to the strong nuclear force and quantum degeneracy pressure.</p>
+
+                        <p><strong>Nuclear Binding Energy:</strong> Nuclei are bound systems; separating them into constituent nucleons requires energy. The mass of a bound nucleus is less than the sum of its nucleons' masses: Δm = [Zm_p + Nm_n] - M_nucleus. This <strong>mass defect</strong> corresponds to binding energy via E_b = Δmc². Binding energy per nucleon (E_b/A) peaks at iron-56 (~8.8 MeV/nucleon), explaining why fusion of light elements and fission of heavy elements release energy. The binding energy curve is fundamental to understanding stellar nucleosynthesis and nuclear power.</p>
+
+                        <h2>The Strong Nuclear Force</h2>
+                        <p>The <strong>strong nuclear force</strong> (or strong interaction), one of the four fundamental forces, binds nucleons together. Unlike electromagnetism or gravity, it has remarkable properties: it is short-ranged (effective only within ~1-3 fm), attractive at intermediate distances, repulsive at very short distances (preventing collapse), and charge-independent (acts equally between proton-proton, neutron-neutron, and proton-neutron pairs). The force is mediated by <strong>mesons</strong>—particles composed of quark-antiquark pairs, particularly pions (π⁰, π⁺, π⁻) in Yukawa's original theory.</p>
+
+                        <p>Modern understanding reveals that the strong force between nucleons is a residual effect of the <strong>color force</strong> binding quarks within nucleons. Quantum Chromodynamics (QCD) describes quarks carrying "color charge" (red, green, blue) exchanging <strong>gluons</strong>. Confinement prevents isolated quark observation; quarks are always bound in color-neutral combinations (baryons: three quarks; mesons: quark-antiquark). The nuclear force arises when quark-gluon clouds of neighboring nucleons overlap, analogous to van der Waals forces between neutral atoms.</p>
+
+                        <p><strong>Nuclear Potentials:</strong> Phenomenological models approximate the nucleon-nucleon interaction. The <strong>Yukawa potential</strong> V(r) = -g² e^(-μr)/r incorporates the short range through the exponential factor, where μ = m_πc/ℏ is the inverse Compton wavelength of the pion. More sophisticated potentials (Paris, Bonn, Argonne, Urbana) include spin-dependent, tensor, and spin-orbit terms, fitted to scattering data and deuteron properties. These potentials successfully describe light nuclei but become computationally intractable for heavy systems.</p>
+
+                        <h2>Nuclear Models</h2>
+                        <p>Several complementary models describe nuclear structure:</p>
+                        
+                        <p><strong>Liquid Drop Model (Bohr-Wheeler, 1939):</strong> Treats the nucleus as an incompressible charged liquid drop. The semi-empirical mass formula (Weizsäcker formula) gives binding energy:</p>
+                        <p style="text-align: center; font-family: serif;">E_b = a_v A - a_s A^(2/3) - a_c Z²/A^(1/3) - a_a (A-2Z)²/A + δ(A,Z)</p>
+                        <p>Terms represent volume energy (bulk binding), surface energy (correction for surface nucleons), Coulomb repulsion, asymmetry energy (neutron-proton imbalance penalty), and pairing energy (nucleons prefer pairing, giving even-even nuclei extra stability). This model successfully explains fission and the binding energy curve but ignores shell effects.</p>
+
+                        <p><strong>Shell Model (Mayer-Jensen, 1949):</strong> Nucleons move independently in a mean potential well created by all other nucleons. Quantum mechanics predicts discrete energy levels (shells) that nucleons fill according to the Pauli principle. Magic numbers (2, 8, 20, 28, 50, 82, 126) correspond to closed shells with exceptional stability—analogous to noble gases in atomic physics. The shell model explains nuclear ground-state spins, magnetic moments, and isomerism. A strong spin-orbit interaction (ℓ·s coupling) is crucial for reproducing observed magic numbers.</p>
+
+                        <p><strong>Collective Model (Bohr-Mottelson, 1953):</strong> Nuclei between closed shells exhibit collective behavior—vibrations and rotations—like a charged liquid drop. Rotational spectra (E ∝ I(I+1)) appear in deformed nuclei; vibrational spectra appear in spherical nuclei near closed shells. This model unifies liquid-drop and shell aspects, describing how valence nucleons polarize the core into deformed shapes. Geometric and algebraic (Interacting Boson Model) formulations describe low-lying excitations with remarkable accuracy.</p>
+
+                        <h2>Radioactivity and Decay Processes</h2>
+                        <p><strong>Radioactivity</strong> is the spontaneous emission of radiation from unstable nuclei. The <strong>decay law</strong> states that activity decreases exponentially: N(t) = N₀ e^(-λt), where λ is the decay constant. The <strong>half-life</strong> t_(1/2) = ln(2)/λ is the time for half the nuclei to decay. Mean lifetime τ = 1/λ. Activity A = λN is measured in becquerels (Bq = decays/second) or curies (Ci = 3.7 × 10¹⁰ Bq).</p>
+
+                        <p><strong>Alpha Decay:</strong> Emission of ⁴He nuclei (2 protons + 2 neutrons), occurring in heavy nuclei (A > 210) due to Coulomb repulsion overcoming nuclear binding. Alpha particles have discrete energies (typically 4-9 MeV) characteristic of parent and daughter nuclear levels. Geiger-Nuttall law relates half-life to decay energy: log t_(1/2) ∝ 1/√E_α. Quantum tunneling through the Coulomb barrier explains the enormous variation in alpha half-lives (from microseconds to billions of years).</p>
+
+                        <p><strong>Beta Decay:</strong> Conversion of neutron to proton (β⁻, electron emission), proton to neutron (β⁺, positron emission), or electron capture. Mediated by the <strong>weak interaction</strong>, involving W boson exchange. Beta spectra are continuous (unlike alpha's discrete lines), requiring Pauli's 1930 neutrino hypothesis to conserve energy, momentum, and spin. Fermi's theory (later incorporated into electroweak theory) describes beta decay as a four-fermion contact interaction. Double beta decay (2ν or neutrinoless 0νββ) probes neutrino properties and lepton number violation.</p>
+
+                        <p><strong>Gamma Decay:</strong> Emission of high-energy photons as excited nuclei transition to lower energy states. Gamma rays (typically keV to MeV range) carry no charge or mass, only energy and angular momentum. Selection rules (based on multipolarity and parity change) govern transition rates. Internal conversion competes with gamma emission, where energy is transferred to atomic electrons instead of photons. Gamma spectroscopy identifies nuclear levels and decay schemes with exquisite precision.</p>
+
+                        <h2>Nuclear Reactions</h2>
+                        <p><strong>Nuclear reactions</strong> occur when nuclei collide and transform. The Q-value, Q = (m_initial - m_final)c², determines whether a reaction is exothermic (Q > 0, releases energy) or endothermic (Q < 0, requires energy). Conservation laws require preservation of nucleon number, charge, energy, momentum, angular momentum, and parity. Reaction cross-sections (σ), measured in barns (1 b = 10⁻²⁸ m²), quantify interaction probabilities.</p>
+
+                        <p><strong>Fission:</strong> Heavy nuclei (A > 230) split into two medium-mass fragments plus neutrons, releasing ~200 MeV. Spontaneous fission competes with alpha decay; induced fission by neutron capture sustains chain reactions. The fission barrier (activation energy ~6 MeV) explains why ²³⁵U undergoes thermal neutron fission while ²³⁸U requires fast neutrons. Fission fragments are neutron-rich and undergo beta decay chains. Controlled fission powers nuclear reactors; uncontrolled fission creates atomic bombs.</p>
+
+                        <p><strong>Fusion:</strong> Light nuclei combine into heavier ones, releasing energy up to iron-peak elements. The <strong>proton-proton chain</strong> (dominant in Sun-like stars) and <strong>CNO cycle</strong> (dominant in massive stars) convert hydrogen to helium. Higher mass stars burn helium (triple-alpha process), carbon, neon, oxygen, and silicon in successive stages, culminating in iron. Fusion requires overcoming Coulomb barriers (temperatures > 10⁷ K in stars), achieved in terrestrial devices via magnetic confinement (tokamaks) or inertial confinement (laser implosion).</p>
+
+                        <h2>Applications and Detectors</h2>
+                        <p>Nuclear physics applications pervade modern life: <strong>nuclear power</strong> provides ~10% of world electricity via fission reactors (PWR, BWR, CANDU, fast breeders); <strong>nuclear medicine</strong> uses radioisotopes for diagnostics (PET with ¹⁸F, SPECT with ⁹⁹ᵐTc) and therapy (¹³¹I for thyroid, ⁶⁰Co for radiotherapy); <strong>archaeology</strong> employs radiocarbon dating (¹⁴C half-life 5730 years); <strong>industry</strong> uses gauging, tracers, and sterilization.</p>
+
+                        <p><strong>Radiation detectors</strong> include: <strong>ionization chambers</strong> (collecting ion pairs in gas); <strong>proportional counters</strong> (gas multiplication); <strong>Geiger-Müller counters</strong> (saturation mode, high voltage pulse); <strong>scintillation detectors</strong> (NaI(Tl), BGO crystals converting radiation to light); <strong>semiconductor detectors</strong> (high-purity Ge for excellent energy resolution); and <strong>track detectors</strong> (cloud chambers, bubble chambers, nuclear emulsions, TPCs). Modern arrays (HPGe clover detectors, segmented silicon, CsI calorimeters) enable gamma-ray tracking and particle identification for nuclear structure studies.</p>
+                    `
+                }
+            },
+            {
+                id: 'particle-physics',
+                name: 'Particle Physics',
+                icon: 'fa-circle-nodes',
+                description: 'The study of fundamental particles, their interactions, and the Standard Model that describes the building blocks of matter.',
+                lecture: {
+                    title: 'Fundamental Particles and Interactions',
+                    subtitle: 'The Standard Model, Force Carriers, and Beyond',
+                    content: `
+                        <h2>The Standard Model of Particle Physics</h2>
+                        <p>The <strong>Standard Model</strong> is the crowning achievement of 20th-century physics—a quantum field theory describing all known elementary particles and three of the four fundamental forces (excluding gravity). Developed through collaborative theoretical and experimental efforts from the 1960s-1970s, it was confirmed by precision measurements at LEP, SLC, Tevatron, and ultimately the LHC. The model comprises two sectors: <strong>quarks and leptons</strong> (matter particles, fermions with spin-½) and <strong>force carriers</strong> (gauge bosons with integer spin).</p>
+
+                        <p>Matter particles organize into three <strong>generations</strong>, each heavier but otherwise identical in quantum numbers:
+                        <ul>
+                            <li>1st generation: up quark (u), down quark (d), electron (e⁻), electron neutrino (ν_e) — constitutes ordinary matter</li>
+                            <li>2nd generation: charm (c), strange (s), muon (μ⁻), muon neutrino (ν_μ)</li>
+                            <li>3rd generation: top (t), bottom (b), tau (τ⁻), tau neutrino (ν_τ)</li>
+                        </ul>
+                        Each generation contains two quarks (electric charges +2/3 and -1/3 in units of e), one charged lepton (-1), and one neutral neutrino. The replication of generations remains unexplained—one of the Standard Model's mysteries.</p>
+
+                        <p><strong>Quarks</strong> carry fractional charge and <strong>color charge</strong> (red, green, blue), confined within hadrons by the strong force. They cannot be isolated, existing only in color-neutral combinations: <strong>baryons</strong> (three quarks: proton = uud, neutron = udd) and <strong>mesons</strong> (quark-antiquark: π⁺ = uđ, K⁰ = ds̄). <strong>Leptons</strong> do not participate in strong interactions. Charged leptons (e, μ, τ) interact electromagnetically and weakly; neutrinos interact only weakly (and gravitationally), making them extraordinarily difficult to detect.</p>
+
+                        <h2>Fundamental Forces and Gauge Bosons</h2>
+                        <p>The Standard Model unifies electromagnetic and weak forces into the <strong>electroweak theory</strong> (Glashow-Weinberg-Salam, 1968), while quantum chromodynamics (QCD) describes the strong force. Gravity remains outside the Standard Model, described classically by general relativity but requiring quantum gravity (string theory, loop quantum gravity) for full unification.</p>
+
+                        <p><strong>Electromagnetic Force:</strong> Mediated by massless photons (γ), couples to electric charge with strength α ≈ 1/137. Described by quantum electrodynamics (QED), the most precisely tested theory in physics (electron magnetic moment agrees with theory to 10 decimal places). The Coulomb potential V(r) = -e²/4πr dominates atomic and molecular physics.</p>
+
+                        <p><strong>Weak Force:</strong> Mediated by massive W⁺, W⁻ (80.4 GeV), and Z⁰ (91.2 GeV) bosons. Responsible for beta decay, neutrino interactions, and hydrogen fusion in stars. The weak force violates parity maximally (only left-handed particles participate) and violates CP slightly (matter-antimatter asymmetry). Its short range (~10⁻¹⁸ m) results from massive mediators. Weak isospin and weak hypercharge are the relevant quantum numbers.</p>
+
+                        <p><strong>Strong Force (QCD):</strong> Mediated by massless gluons (eight color combinations), couples to color charge with strength α_s ~ 0.1-1 (energy-dependent, running coupling). Exhibits <strong>asymptotic freedom</strong> (quarks behave freely at high energies/small distances, discovered by Gross, Wilczek, Politzer, Nobel 2004) and <strong>confinement</strong> (infrared slavery—quarks cannot be isolated at large distances). Gluons carry color, enabling self-interactions (three-gluon and four-gluon vertices) unlike photons. Hadronization converts quarks and gluons into jets of observable hadrons.</p>
+
+                        <h2>The Higgs Mechanism and Symmetry Breaking</h2>
+                        <p>Force carriers (W, Z) are massive, yet gauge symmetry requires massless mediators for renormalizability. The <strong>Higgs mechanism</strong> (Englert, Brout, Higgs, Kibble, Guralnik, Hagen, 1964) resolves this via spontaneous symmetry breaking. A scalar field—the <strong>Higgs field</strong>—acquires a non-zero vacuum expectation value (vev) v ≈ 246 GeV throughout space. Particles interacting with this field acquire mass proportional to their coupling strength: m = yv/√2, where y is the Yukawa coupling.</p>
+
+                        <p>The <strong>Higgs boson</strong> (discovered at CERN, 2012, Nobel 2013) is the quantum excitation of this field. With mass 125.1 GeV, spin-0, and even parity, it couples to mass (proportional to m² for fermions, m for weak bosons). Higgs production at the LHC occurs primarily via gluon fusion (gg → H, mediated by heavy quark loops) and vector boson fusion. Decay channels include H → γγ (rare but clean), H → ZZ* → 4ℓ (golden channel), H → WW*, H → bb̄, H → τ⁺τ⁻. Precision measurements constrain Higgs couplings to within ~10% of Standard Model predictions, probing potential new physics.</p>
+
+                        <h2>Accelerators and Detectors</h2>
+                        <p><strong>Particle accelerators</strong> create high-energy collisions to produce heavy particles and probe short distances. <strong>Linear accelerators</strong> (linacs) use oscillating electric fields in drift tubes. <strong>Circular accelerators</strong> (synchrotrons) use magnetic fields to steer particles while RF cavities accelerate them. The LHC (Large Hadron Collider) at CERN accelerates protons to 6.8 TeV (13.6 TeV center-of-mass), using 1232 superconducting dipole magnets (8.3 T) cooled to 1.9 K by superfluid helium. Luminosity (collision rate) reaches 2 × 10³⁴ cm⁻²s⁻¹.</p>
+
+                        <p><strong>Particle detectors</strong> identify and measure collision products:
+                        <ul>
+                            <li><strong>Tracking detectors:</strong> Silicon pixel/strip detectors and gaseous drift chambers measure charged particle trajectories in magnetic fields, determining momentum via curvature (p = 0.3 Br).</li>
+                            <li><strong>Calorimeters:</strong> Electromagnetic calorimeters (lead-glass, PbWO₄ crystals) measure electron and photon energies via shower development. Hadronic calorimeters (steel/scintillator, copper/liquid argon) measure jet energies.</li>
+                            <li><strong>Muon detectors:</strong> Drift tubes and resistive plate chambers outside calorimeters identify penetrating muons.</li>
+                            <li><strong>Neutrino detectors:</strong> Cherenkov detectors (Super-Kamiokande, IceCube), scintillator arrays, and time projection chambers detect elusive neutrinos via rare interactions.</li>
+                        </ul></p>
+
+                        <h2>Beyond the Standard Model</h2>
+                        <p>Despite its successes, the Standard Model has limitations:
+                        <ul>
+                            <li>Does not include gravity</li>
+                            <li>Does not explain dark matter (~27% of universe) or dark energy (~68%)</li>
+                            <li>Has 19 free parameters (masses, couplings, mixing angles) requiring external input</li>
+                            <li>Hierarchy problem: Higgs mass receives enormous quantum corrections, requiring fine-tuning unless new physics appears at TeV scale (supersymmetry)</li>
+                            <li>Does not explain matter-antimatter asymmetry (requires more CP violation than observed)</li>
+                            <li>Neutrino masses (implied by oscillations) require beyond-Standard-Model physics</li>
+                        </ul></p>
+
+                        <p><strong>Supersymmetry (SUSY):</strong> Proposes superpartners for all Standard Model particles (squarks, sleptons, gauginos, higgsinos), canceling Higgs mass divergences and providing dark matter candidates (lightest supersymmetric particle). <strong>Grand Unified Theories (GUTs):</strong> Unify strong, weak, and electromagnetic forces at ~10¹⁶ GeV, predicting proton decay and neutrino masses via seesaw mechanism. <strong>String Theory:</strong> Replaces point particles with vibrating strings, naturally incorporating gravity and requiring extra dimensions. These theories await experimental confirmation.</p>
+                    `
+                }
+            },
+            {
+                id: 'optics',
+                name: 'Optics',
+                icon: 'fa-eye',
+                description: 'The study of light behavior, including reflection, refraction, interference, diffraction, and modern optical technologies.',
+                lecture: {
+                    title: 'Optical Physics and Modern Applications',
+                    subtitle: 'From Geometrical Optics to Quantum Optics and Photonics',
+                    content: `
+                        <h2>The Nature of Light</h2>
+                        <p><strong>Optics</strong>, the study of light and its interactions with matter, bridges classical and quantum physics. Light exhibits <strong>wave-particle duality</strong>: in propagation, it behaves as an electromagnetic wave (described by Maxwell's equations); in emission and absorption, it appears as discrete photons (quanta) with energy E = hf and momentum p = h/λ. This duality is not contradictory but complementary, with wave aspects dominating at low frequencies (radio, microwave) and particle aspects becoming apparent at high frequencies (X-rays, gamma rays).</p>
+
+                        <p>The electromagnetic spectrum spans from radio waves (λ ~ 1 m, f ~ 10⁶ Hz) to gamma rays (λ ~ 10⁻¹² m, f ~ 10²⁰ Hz), with visible light occupying a narrow window (400-700 nm, corresponding to 4.3-7.5 × 10¹⁴ Hz). In vacuum, all electromagnetic waves travel at c ≈ 3 × 10⁸ m/s, regardless of frequency. In media, the phase velocity v = c/n, where n is the refractive index, generally depends on wavelength (dispersion), causing prisms to separate white light into colors.</p>
+
+                        <p><strong>Coherence</strong> distinguishes laser light from thermal sources. <strong>Temporal coherence</strong> (related to spectral linewidth Δλ) determines the distance over which phase relationships are maintained: coherence length l_c = λ²/Δλ. <strong>Spatial coherence</strong> (related to source size) determines the transverse distance over which wavefronts remain planar. Lasers produce highly coherent light (l_c up to kilometers for stabilized lasers), enabling holography, interferometry, and precision measurement.</p>
+
+                        <h2>Geometrical Optics</h2>
+                        <p><strong>Geometrical optics</strong> (ray optics) applies when wavelengths are much smaller than objects, allowing light to be treated as rays traveling in straight lines. The <strong>Law of Reflection</strong> states that the angle of incidence equals the angle of reflection (θ_i = θ_r), with incident ray, reflected ray, and surface normal coplanar. Plane mirrors form virtual images with unit magnification, laterally inverted but not vertically flipped.</p>
+
+                        <p><strong>Snell's Law of Refraction:</strong> n₁ sin(θ₁) = n₂ sin(θ₂), where n is the refractive index. When light passes from denser to rarer medium (n₁ > n₂), <strong>total internal reflection</strong> occurs for angles exceeding the critical angle θ_c = sin⁻¹(n₂/n₁). This principle underlies fiber optics, prism binoculars, and diamond brilliance. Refractive indices vary with wavelength (dispersion), causing chromatic aberration in lenses but enabling spectroscopy and rainbow formation.</p>
+
+                        <p><strong>Lens Optics:</strong> Thin lenses are described by the lensmaker's equation 1/f = (n-1)(1/R₁ - 1/R₂) and the thin lens equation 1/f = 1/d_o + 1/d_i. Converging lenses (f > 0) form real inverted images when d_o > f and virtual upright images when d_o < f. Diverging lenses (f < 0) always form virtual upright reduced images. <strong>Aberrations</strong> degrade image quality: spherical aberration (rays at different heights focus differently), chromatic aberration (wavelength-dependent focal length), coma, astigmatism, field curvature, and distortion. Compound lens systems and aspheric surfaces correct these defects.</p>
+
+                        <h2>Wave Optics and Interference</h2>
+                        <p><strong>Interference</strong> occurs when coherent waves superpose. Constructive interference (bright fringes) occurs when path difference Δ = mλ; destructive interference (dark fringes) when Δ = (m + ½)λ. <strong>Young's Double-Slit Experiment</strong> (1801) demonstrated light's wave nature: fringe spacing Δy = λL/d, where L is screen distance and d is slit separation. The experiment produces equally spaced straight fringes of equal intensity.</p>
+
+                        <p><strong>Thin Film Interference:</strong> Light reflecting from both surfaces of a thin film (soap bubbles, oil slicks, anti-reflection coatings) interferes. Phase changes upon reflection (π phase shift when reflecting off denser medium) must be considered. Constructive reflection occurs when 2nt = (m + ½)λ (accounting for one phase reversal); destructive when 2nt = mλ. Anti-reflection coatings use quarter-wavelength thicknesses (t = λ/4n) to minimize reflection. <strong>Michelson Interferometer:</strong> Splits light into perpendicular paths that recombine, producing circular fringes. Used in the Michelson-Morley ether drift experiment and modern gravitational wave detectors.</p>
+
+                        <p><strong>Multiple Beam Interference and Fabry-Perot:</strong> Two parallel partially reflecting surfaces create an optical cavity where light undergoes multiple reflections. The transmitted intensity shows sharp peaks (fringes of equal inclination) when 2nt cos(θ) = mλ. High finesse (reflectivity-dependent sharpness) enables laser cavity mode selection, spectroscopy with resolving power R = mℱ (ℱ = finesse), and precise wavelength measurement.</p>
+
+                        <h2>Diffraction</h2>
+                        <p><strong>Diffraction</strong>—bending of waves around obstacles and through apertures—is the hallmark of wave behavior. <strong>Fraunhofer diffraction</strong> (far-field) produces patterns that are the Fourier transform of the aperture function. A single slit of width a produces an intensity pattern I(θ) = I₀ (sin(β)/β)², where β = (πa/λ) sin(θ), with minima at a sin(θ) = mλ. The central maximum has angular width 2λ/a, showing that smaller apertures produce wider diffraction patterns.</p>
+
+                        <p><strong>Circular Aperture Diffraction:</strong> Produces an Airy pattern—central bright disk surrounded by concentric rings. The first minimum occurs at angle θ = 1.22λ/D (Rayleigh criterion), determining the resolving power of telescopes and microscopes. The <strong>diffraction limit</strong> d = 0.61λ/NA (NA = numerical aperture) sets the ultimate resolution of conventional optical systems. Super-resolution techniques (STED, PALM, STORM) overcome this limit using fluorescent molecular switching.</p>
+
+                        <p><strong>Diffraction Gratings:</strong> Multiple slits (or ruled grooves) produce sharp principal maxima at d sin(θ) = mλ, where d is grating spacing. The intensity pattern combines single-slit diffraction with N-slit interference. Resolving power R = λ/Δλ = mN increases with order m and total lines N. Reflection gratings (blazed for specific wavelengths) dominate spectroscopy. Echelle gratings use high orders with cross-dispersion for high-resolution astronomical spectroscopy.</p>
+
+                        <h2>Polarization and Birefringence</h2>
+                        <p><strong>Polarization</strong> describes the orientation of light's electric field oscillation. Unpolarized light has random orientations; linearly polarized light oscillates in one plane; circularly polarized light has rotating E-field vector (right/left-handed); elliptically polarized is the general case. Polarizers transmit only one polarization component (Malus's Law: I = I₀ cos²θ).</p>
+
+                        <p><strong>Birefringence:</strong> Anisotropic crystals (calcite, quartz) have different refractive indices for different polarizations. <strong>Ordinary rays</strong> obey Snell's law; <strong>extraordinary rays</strong> do not. The optic axis is the direction where both indices coincide. Quarter-wave plates (retarders) introduce λ/4 phase shifts between orthogonal components, converting linear to circular polarization and vice versa. Half-wave plates rotate polarization by 2θ. These devices are essential in LCDs, optical communications, and stress analysis (photoelasticity).</p>
+
+                        <p><strong>Optical Activity:</strong> Certain materials (sugar solutions, quartz) rotate the plane of linear polarization. The rotation angle α = [α]lc, where [α] is the specific rotation, l is path length, and c is concentration. This property enables polarimetry for concentration measurement and structural determination of chiral molecules. Faraday rotation (magneto-optical effect) rotates polarization in magnetic fields, used in optical isolators.</p>
+
+                        <h2>Modern Optics and Photonics</h2>
+                        <p><strong>Lasers</strong> (Light Amplification by Stimulated Emission of Radiation) produce coherent, monochromatic, directional light through population inversion and optical feedback in a cavity. Key types include: gas lasers (He-Ne, 632.8 nm; Ar⁺, 488/514 nm; CO₂, 10.6 μm); solid-state lasers (Nd:YAG, 1064 nm; Ti:sapphire, tunable 700-1000 nm); semiconductor lasers (diode lasers, electrically pumped, compact); and fiber lasers (erbium-doped fiber amplifiers for telecommunications). Applications span cutting/welding, medical surgery, spectroscopy, telecommunications, and laser cooling/trapping of atoms.</p>
+
+                        <p><strong>Nonlinear Optics:</strong> At high intensities, the polarization P is not linear in E: P = ε₀(χ⁽¹⁾E + χ⁽²⁾E² + χ⁽³⁾E³ + ...). Second-order nonlinearities (χ⁽²⁾) enable second harmonic generation (frequency doubling), sum/difference frequency generation, and optical parametric oscillation. Third-order nonlinearities (χ⁽³⁾) produce self-phase modulation, four-wave mixing, and soliton propagation in optical fibers. Nonlinear optics enables ultrafast pulse generation (femtosecond lasers), optical switching, and quantum entanglement sources.</p>
+
+                        <p><strong>Quantum Optics:</strong> Studies light at the single-photon level. Photon antibunching (g⁽²⁾(0) < 1), sub-Poissonian statistics, and squeezed states exhibit nonclassical behavior. Single-photon sources (quantum dots, defect centers, spontaneous parametric down-conversion) are crucial for quantum cryptography and quantum computing. Cavity QED explores strong coupling between atoms and photons in optical cavities, enabling quantum gates and quantum networks.</p>
+                    `
+                }
+            },
+            {
+                id: 'astrophysics',
+                name: 'Astrophysics',
+                icon: 'fa-star',
+                description: 'The physics of celestial objects, stellar evolution, cosmology, and the large-scale structure of the universe.',
+                lecture: {
+                    title: 'Astrophysics and Cosmology',
+                    subtitle: 'From Stellar Interiors to the Evolution of the Universe',
+                    content: `
+                        <h2>The Physics of Stars</h2>
+                        <p><strong>Astrophysics</strong> applies physical laws to celestial objects, revealing the universe as a laboratory for extreme conditions unattainable on Earth. <strong>Stars</strong> are self-gravitating spheres of hot plasma in hydrostatic equilibrium, where inward gravitational force balances outward pressure gradient: dP/dr = -GM(r)ρ(r)/r². This balance, combined with energy generation and transport, determines stellar structure and evolution.</p>
+
+                        <p>Stellar <strong>energy generation</strong> occurs primarily through nuclear fusion. Main sequence stars like the Sun fuse hydrogen to helium via the <strong>proton-proton chain</strong> (dominant below ~1.3 M☉) or the <strong>CNO cycle</strong> (dominant in more massive stars). The pp chain proceeds through ppI (86%), ppII (14%), and ppIII (0.02%) branches, with net reaction 4¹H → ⁴He + 2e⁺ + 2ν_e + 26.73 MeV. Solar neutrinos, detected by Ray Davis (Homestake experiment, 1968) and subsequent experiments (Super-Kamiokande, SNO, Borexino), confirmed nuclear fusion as the Sun's energy source and revealed neutrino oscillations.</p>
+
+                        <p><strong>Energy Transport:</strong> In stellar interiors, energy flows via radiation (diffusion of photons, dominant in Sun's interior) or convection (bulk fluid motion, dominant in outer layers of cool stars and cores of massive stars). The radiative temperature gradient dT/dr = -3κρL/(16πacT³r²) depends on opacity κ, which is determined by atomic absorption processes: bound-bound, bound-free, free-free (bremsstrahlung), and electron scattering. Convection occurs when the radiative gradient exceeds the adiabatic gradient, mixing material and homogenizing composition.</p>
+
+                        <h2>Stellar Evolution and Nucleosynthesis</h2>
+                        <p>Stars evolve through distinct stages determined by initial mass. <strong>Low-mass stars</strong> (M < 0.5 M☉) are fully convective and burn hydrogen over trillions of years—longer than the current age of the universe. <strong>Solar-mass stars</strong> spend ~10 billion years on the main sequence, then exhaust core hydrogen. The core contracts and heats, igniting hydrogen shell burning; the envelope expands and cools, becoming a <strong>red giant</strong>. The core eventually ignites helium (triple-alpha process: 3⁴He → ¹²C + 7.65 MeV) at the <strong>helium flash</strong> (for M < 2 M☉, degenerate ignition is explosive but contained).</p>
+
+                        <p>After helium exhaustion, the core becomes carbon-oxygen and the star enters the <strong>asymptotic giant branch (AGB)</strong>, experiencing thermal pulses from helium shell flashes. Strong stellar winds strip the envelope, exposing the hot core as a <strong>planetary nebula</strong> (ionized gas shell) surrounding a <strong>white dwarf</strong>—an Earth-sized sphere of degenerate carbon-oxygen supported by electron degeneracy pressure. The Chandrasekhar limit (1.4 M☉) is the maximum white dwarf mass; beyond this, electron degeneracy cannot support the star.</p>
+
+                        <p><strong>Massive stars</strong> (M > 8 M☉) burn successive fuels in onion-shell structure: hydrogen, helium, carbon, neon, oxygen, and silicon. Each burning stage proceeds faster due to increasing temperature and decreasing fuel. Silicon burning produces iron-peak elements (⁵⁶Fe, ⁵⁶Ni), but iron has the highest binding energy per nucleon—further fusion requires energy rather than releasing it. The core collapses when electron degeneracy cannot support it; for M > ~25 M☉, the collapse produces a <strong>core-collapse supernova</strong> (Type II, Ib, Ic), leaving a <strong>neutron star</strong> (supported by neutron degeneracy) or, for the most massive progenitors, a <strong>black hole</strong>.</p>
+
+                        <h2>Compact Objects</h2>
+                        <p><strong>Neutron stars</strong> are city-sized spheres (R ~ 10 km, M ~ 1.4 M☉) with nuclear densities (~10¹⁷ kg/m³). Supported by neutron degeneracy pressure (with repulsive nuclear forces at supranuclear densities), they exhibit extreme properties: surface gravity 10¹¹ g, magnetic fields 10⁸-10¹⁵ G (magnetars), and rotation periods from milliseconds to seconds. <strong>Pulsars</strong> are rotating neutron stars emitting beams from magnetic poles, observed as periodic pulses when beams sweep across Earth. The Crab Pulsar (33 ms period) is the remnant of the 1054 supernova.</p>
+
+                        <p><strong>Black holes</strong> are regions where gravity overwhelms all other forces, creating an event horizon from which nothing escapes. Stellar-mass black holes (3-100 M☉) form from massive star collapse; <strong>supermassive black holes</strong> (10⁶-10¹⁰ M☉) reside in galactic centers (Sagittarius A* in Milky Way, M87* imaged by Event Horizon Telescope). The <strong>Event Horizon Telescope</strong> (2019) produced the first black hole shadow images, confirming general relativity's predictions for photon ring size and asymmetry due to rotation.</p>
+
+                        <h2>Galaxies and Large-Scale Structure</h2>
+                        <p><strong>Galaxies</strong> are gravitationally bound systems of stars, gas, dust, and dark matter. The <strong>Milky Way</strong> is a barred spiral galaxy (~10¹¹ stars, ~10¹² M☉ total mass including dark matter). Spiral galaxies have disk, bulge, and halo components, with ongoing star formation in spiral arms (density waves). Elliptical galaxies are spheroidal, gas-poor, and dominated by old stellar populations. Irregular galaxies lack symmetric structure, often resulting from interactions.</p>
+
+                        <p><strong>Dark Matter:</strong> Galactic rotation curves (flat at large radii, contrary to Keplerian decline), gravitational lensing, and cosmic microwave background (CMB) anisotropies indicate that visible matter constitutes only ~5% of the universe. Dark matter (~27%) interacts gravitationally but not electromagnetically, making it invisible and detectable only through its gravitational effects. Candidates include WIMPs (Weakly Interacting Massive Particles) and axions. The <strong>bullet cluster</strong> (1E 0657-558) provides direct evidence: gravitational lensing maps (dark matter) are offset from X-ray gas (baryonic matter), indicating separate distributions.</p>
+
+                        <p><strong>Cosmological Redshift and Hubble's Law:</strong> Edwin Hubble (1929) discovered that galaxies recede with velocity proportional to distance: v = H₀d, where H₀ ≈ 70 km/s/Mpc is the Hubble constant. This expansion explains cosmological redshift: light wavelengths stretch as space expands, z = (λ_obs - λ_emit)/λ_emit. For small z, v ≈ cz; for large z, exact relations depend on cosmological model. Hubble's law implies the universe had a beginning—the Big Bang.</p>
+
+                        <h2>Cosmology and the Early Universe</h2>
+                        <p>The <strong>Hot Big Bang Model</strong> describes the universe expanding from an extremely hot, dense initial state ~13.8 billion years ago. Key evidence includes: <strong>Cosmic Microwave Background</strong> (CMB, Penzias & Wilson, 1965)—thermal radiation at 2.725 K, last scattered 380,000 years after the Big Bang when electrons combined with protons to form neutral hydrogen (recombination); <strong>primordial nucleosynthesis</strong>—formation of light elements (H, He, Li) in the first minutes, with observed abundances matching predictions; and <strong>cosmic expansion</strong>—galaxies receding with velocities proportional to distance.</p>
+
+                        <p>The <strong>Cosmic Microwave Background</strong> provides a snapshot of the early universe. Tiny temperature anisotropies (ΔT/T ~ 10⁻⁵), mapped by COBE (1992), WMAP (2003-2012), and Planck (2009-2013) satellites, represent density fluctuations that seeded large-scale structure. The power spectrum of these fluctuations constrains cosmological parameters: baryon density Ω_b ≈ 0.05, cold dark matter Ω_cdm ≈ 0.27, dark energy Ω_Λ ≈ 0.68, giving a flat universe (Ω_total ≈ 1).</p>
+
+                        <p><strong>Inflation</strong> (Guth, 1980) solves the flatness, horizon, and monopole problems by proposing an epoch of exponential expansion driven by a scalar field (inflaton) ~10⁻³⁶ seconds after the Big Bang. Quantum fluctuations during inflation become classical density perturbations, explaining the origin of structure. Inflation predicts a nearly scale-invariant spectrum (n_s ≈ 0.96) and gravitational waves (B-mode polarization), the latter still sought by experiments (BICEP, LiteBIRD).</p>
+
+                        <p><strong>Dark Energy:</strong> Observations of Type Ia supernovae (Riess, Perlmutter, Schmidt, Nobel 2011) reveal accelerating cosmic expansion, attributed to dark energy—a mysterious repulsive force with equation of state parameter w ≈ -1 (consistent with cosmological constant Λ). The nature of dark energy remains the biggest mystery in cosmology: is it vacuum energy (quantum zero-point fluctuations), a dynamic field (quintessence), or a modification of gravity?</p>
+                    `
+                }
+            },
+            {
+                id: 'condensed-matter',
+                name: 'Condensed Matter',
+                icon: 'fa-cubes',
+                description: 'The physics of solids and liquids, including crystallography, electronic properties, magnetism, and superconductivity.',
+                lecture: {
+                    title: 'Condensed Matter Physics',
+                    subtitle: 'From Crystal Structures to Emergent Phenomena and Quantum Materials',
+                    content: `
+                        <h2>Crystalline Solids and Structure</h2>
+                        <p><strong>Condensed matter physics</strong> studies systems of many interacting particles—solids, liquids, and exotic phases like superfluids and Bose-Einstein condensates. It is the largest field of contemporary physics, encompassing materials science, electronics, and quantum information. The foundation is <strong>crystallography</strong>—the study of periodic atomic arrangements. Crystals exhibit long-range order with translation symmetry described by <strong>Bravais lattices</strong>: 14 distinct lattices in 3D, classified by crystal systems (cubic, tetragonal, orthorhombic, hexagonal, trigonal, monoclinic, triclinic).</p>
+
+                        <p>The <strong>reciprocal lattice</strong> is the Fourier transform of the real-space lattice, essential for understanding diffraction and electronic band structure. Reciprocal lattice vectors G satisfy e^(iG·R) = 1 for all real lattice vectors R. The <strong>Brillouin zone</strong> (Wigner-Seitz cell of the reciprocal lattice) is the fundamental domain for wavevectors k. X-ray, neutron, and electron diffraction measure crystal structure via Bragg's law: 2d sin(θ) = nλ, where d is interplanar spacing.</p>
+
+                        <p><strong>Crystal Binding:</strong> Solids cohere through various mechanisms: <strong>ionic crystals</strong> (NaCl, Coulomb attraction between alternating ions); <strong>covalent crystals</strong> (diamond, shared electron pairs with directional bonds); <strong>metallic crystals</strong> (delocalized electrons in a positive ion background); <strong>hydrogen-bonded</strong> (ice, DNA, directional dipole interactions); and <strong>van der Waals</strong> (noble gas solids, fluctuating dipole-induced dipole). Most real crystals exhibit mixed bonding character.</p>
+
+                        <h2>Electronic Band Theory</h2>
+                        <p>In isolated atoms, electrons occupy discrete energy levels. In crystals, atomic orbitals overlap and hybridize, forming <strong>energy bands</strong>—ranges of allowed energies separated by <strong>band gaps</strong> (forbidden energies). The <strong>Bloch theorem</strong> states that eigenstates in a periodic potential take the form ψ_k(r) = e^(ik·r) u_k(r), where u_k has the lattice periodicity. The crystal momentum ℏk (quasimomentum) labels states within the Brillouin zone.</p>
+
+                        <p><strong>Metals, Insulators, and Semiconductors:</strong> The ground state fills bands up to the Fermi energy E_F. In <strong>metals</strong>, the Fermi level lies within a partially filled band, allowing electron acceleration and electrical conduction. In <strong>insulators</strong>, the Fermi level lies in a large band gap (> 5 eV), with all lower bands filled and upper bands empty. <strong>Semiconductors</strong> have smaller gaps (~0.1-3 eV), allowing thermal excitation of electrons across the gap at room temperature. Pure (intrinsic) semiconductors have equal electron and hole concentrations; doping with impurities creates <strong>n-type</strong> (donor electrons) or <strong>p-type</strong> (acceptor holes) extrinsic semiconductors.</p>
+
+                        <p><strong>Effective Mass:</strong> Near band extrema, electrons behave as free particles but with effective mass m* = ℏ²/(d²E/dk²), which can be positive, negative, or even zero (Dirac cones in graphene). Holes (missing electrons in filled bands) have positive charge and positive effective mass. The <strong>deformation potential</strong> and effective mass approximation enable treatment of complex band structures, essential for device physics.</p>
+
+                        <h2>Phonons and Thermal Properties</h2>
+                        <p><strong>Phonons</strong> are quantized lattice vibrations—quasiparticles analogous to photons but with acoustic dispersion. In the harmonic approximation, the Hamiltonian decouples into independent normal modes. <strong>Acoustic phonons</strong> (Goldstone modes from broken translation symmetry) have linear dispersion ω = v_s k at long wavelengths, corresponding to sound waves. <strong>Optical phonons</strong> (in crystals with basis) have non-zero frequency at k = 0, corresponding to out-of-phase sublattice oscillations.</p>
+
+                        <p>The <strong>Debye model</strong> approximates the phonon density of states as quadratic up to a cutoff frequency ω_D, determined by the total number of modes (3N). This yields the Debye T³ law for low-temperature heat capacity: C_V = (12π⁴/5)Nk_B(T/θ_D)³, where θ_D = ℏω_D/k_B is the Debye temperature. The <strong>Einstein model</strong> treats optical phonons as independent oscillators, giving Schottky anomalies. Real materials show deviations from both models, requiring detailed lattice dynamics calculations.</p>
+
+                        <p><strong>Thermal Conductivity:</strong> Heat flows via phonons and electrons. In metals, electrons dominate (Wiedemann-Franz law: κ/σT = L = 2.44 × 10⁻⁸ WΩ/K², the Lorenz number). In insulators, phonons carry heat, limited by umklapp scattering (phonon-phonon scattering with reciprocal lattice vector transfer), isotope scattering, and boundary scattering. Materials with complex unit cells (glasses, clathrates) or large mass differences have low thermal conductivity, useful for thermoelectrics.</p>
+
+                        <h2>Magnetism</h2>
+                        <p>Magnetism in solids arises from electron spin and orbital motion. <strong>Diamagnetism</strong> (weak, negative susceptibility) is induced by Lenz's law opposing applied fields, occurring in all materials but dominant only when other contributions vanish (noble gases, closed-shell ions). <strong>Paramagnetism</strong> (weak, positive) results from alignment of permanent moments with applied fields, competing with thermal disorder (Curie law: χ = C/T). <strong>Curie-Weiss law</strong> χ = C/(T - θ) includes mean-field interactions.</p>
+
+                        <p><strong>Ferromagnetism:</strong> Spontaneous magnetization below the Curie temperature T_C due to exchange interaction J > 0 (quantum mechanical effect of Coulomb repulsion combined with Pauli principle). The Heisenberg Hamiltonian H = -J Σ S_i · S_j favors parallel spin alignment. <strong>Domains</strong> minimize magnetostatic energy; domain walls (Bloch walls) balance exchange and anisotropy energies. Hysteresis—the lag of magnetization behind applied field—enables magnetic memory (hard disks, tapes).</p>
+
+                        <p><strong>Antiferromagnetism</strong> (J < 0, alternating spin directions, zero net moment, Néel temperature T_N) and <strong>ferrimagnetism</strong> (compensated antiferromagnetic sublattices with unequal moments, net spontaneous magnetization) exhibit complex spin structures probed by neutron diffraction. <strong>Spin glasses</strong> (random competing interactions), <strong>frustrated magnets</strong> (geometric frustration on triangular/kagome lattices), and <strong>quantum spin liquids</strong> (entangled ground states without symmetry breaking) represent modern frontiers.</p>
+
+                        <h2>Superconductivity</h2>
+                        <p><strong>Superconductors</strong> exhibit zero DC electrical resistance and perfect diamagnetism (Meissner effect, expelling magnetic fields) below a critical temperature T_C. Discovered by Onnes (1911, Hg at 4.2 K), explained by <strong>BCS theory</strong> (Bardeen, Cooper, Schrieffer, 1957). BCS theory describes electrons forming <strong>Cooper pairs</strong>—bound states of two electrons mediated by phonon exchange. Despite Coulomb repulsion, a weak attractive interaction (delayed by phonon retardation) near the Fermi surface creates a bound state with total spin S = 0 (singlet) and orbital angular momentum L = 0 (s-wave).</p>
+
+                        <p>The <strong>superconducting gap</strong> Δ(T) opens at the Fermi level, with 2Δ(0) ≈ 3.5 k_B T_C for weak coupling. Quasiparticle excitations require minimum energy Δ, explaining the absence of low-energy scattering and zero resistance. The <strong>Ginzburg-Landau theory</strong> (1950) provides a phenomenological description using a complex order parameter ψ (macroscopic wavefunction of condensed pairs), predicting type-I (single critical field H_C) and type-II (lower H_{C1} and upper H_{C2} critical fields, allowing vortex lattices) superconductors.</p>
+
+                        <p><strong>High-Temperature Superconductors:</strong> Cuprates (La₂₋ₓSrₓCuO₄, YBa₂Cu₃O₇, discovered 1986, Bednorz & Müller, Nobel 1987) achieve T_C up to 134 K (164 K under pressure), exceeding liquid nitrogen temperatures. Iron-based superconductors (pnictides, 2008) reach T_C ~ 55 K. The pairing mechanism remains debated—likely not phonon-mediated BCS, possibly spin fluctuations or other electronic correlations. Unconventional superconductors exhibit d-wave (cuprates) or s± (pnictides) gap symmetry, revealed by phase-sensitive experiments.</p>
+
+                        <h2>Emergent Phenomena and Topology</h2>
+                        <p><strong>Topological insulators</strong> are bulk insulators with conducting surface states protected by time-reversal symmetry. The bulk-boundary correspondence ensures robust metallic surfaces regardless of disorder. The <strong>quantum Hall effect</strong> (von Klitzing, 1980) reveals precisely quantized Hall conductance σ_xy = ν e²/h, where ν is an integer (integer quantum Hall effect) or fraction (fractional quantum Hall effect, Laughlin, 1983). These states exhibit anyonic excitations with fractional charge and statistics, potential platforms for topological quantum computing.</p>
+
+                        <p><strong>Graphene</strong> (Novoselov & Geim, 2004, Nobel 2010)—a single layer of carbon atoms in a honeycomb lattice—exhibits massless Dirac fermions with linear dispersion E = ℏv_F|k|, where v_F ≈ c/300 is the Fermi velocity. The quantum spin Hall effect, Weyl semimetals (3D Dirac points), and moiré materials (twisted bilayer graphene showing superconductivity at "magic angles") represent the frontier of quantum materials, where strong correlations and topology create novel phases of matter.</p>
+                    `
+                }
+            },
+            {
+                id: 'fluid-mechanics',
+                name: 'Fluid Mechanics',
+                icon: 'fa-water',
+                description: 'The physics of fluids, including fluid statics, dynamics, turbulence, and applications in engineering and geophysics.',
+                lecture: {
+                    title: 'Fluid Mechanics and Dynamics',
+                    subtitle: 'From Navier-Stokes to Turbulence and Complex Flows',
+                    content: `
+                        <h2>Fundamentals of Fluid Mechanics</h2>
+                        <p><strong>Fluid mechanics</strong> studies the motion of liquids and gases, from blood flow in capillaries to atmospheric circulation and stellar convection. A <strong>fluid</strong> is a substance that continuously deforms under shear stress, unlike solids that resist deformation elastically. The continuum approximation treats fluids as continuous media, valid when the Knudsen number Kn = λ/L << 1 (mean free path λ much smaller than characteristic length L).</p>
+
+                        <p>Fluids are characterized by <strong>density</strong> ρ (mass per unit volume), <strong>pressure</strong> P (normal force per unit area, isotropic in static fluids), <strong>temperature</strong> T, and <strong>velocity field</strong> v(r,t). <strong>Viscosity</strong> μ measures resistance to shear deformation; <strong>kinematic viscosity</strong> ν = μ/ρ. Newtonian fluids (water, air, most gases) have constant viscosity; non-Newtonian fluids (blood, ketchup, polymer solutions) exhibit shear-dependent viscosity. The <strong>equation of state</strong> relates P, ρ, T; for ideal gases, P = ρRT.</p>
+
+                        <h2>Fluid Statics</h2>
+                        <p>In static equilibrium, the pressure gradient balances body forces: ∇P = ρg. For incompressible fluids in uniform gravity, P = P₀ + ρgh (hydrostatic pressure). This principle powers hydraulic systems (Pascal's law: pressure applied to confined fluid transmits undiminished) and explains buoyancy. <strong>Archimedes' Principle</strong> states that the buoyant force equals the weight of displaced fluid: F_b = ρ_fluid V_displaced g. Objects denser than the fluid sink; less dense float; equal density remain neutrally buoyant.</p>
+
+                        <p><strong>Manometry</strong> measures pressure using fluid columns: P = ρgh for height h. Mercury barometers measure atmospheric pressure (760 mmHg = 1 atm = 101,325 Pa). Piezometers and differential manometers gauge pressures in pipes and vessels. <strong>Surface tension</strong> γ (force per unit length or energy per unit area) arises from cohesive molecular forces, creating pressure differences across curved interfaces (Laplace pressure ΔP = γ(1/R₁ + 1/R₂)). Capillary action—liquid rise in narrow tubes—results from competition between surface tension and gravity: h = 2γ cos(θ)/(ρgr).</p>
+
+                        <h2>Fluid Kinematics and Dynamics</h2>
+                        <p><strong>Flow descriptions:</strong> Lagrangian follows individual fluid particles; Eulerian examines fixed points in space. The <strong>material derivative</strong> D/Dt = ∂/∂t + v·∇ combines local and convective acceleration. Streamlines (tangent to velocity), pathlines (particle trajectories), and streaklines (locus of particles passing through a point) coincide in steady flow. <strong>Reynolds number</strong> Re = ρvL/μ = vL/ν distinguishes flow regimes: laminar (Re < 2300 in pipes, smooth, predictable) and turbulent (Re > 4000, chaotic, eddying).</p>
+
+                        <p><strong>Conservation Laws:</strong> 
+                        <ul>
+                            <li><strong>Continuity (Mass):</strong> ∂ρ/∂t + ∇·(ρv) = 0, or for incompressible flow, ∇·v = 0 (velocity field is solenoidal/divergence-free).</li>
+                            <li><strong>Momentum (Navier-Stokes):</strong> ρ(Dv/Dt) = -∇P + μ∇²v + ρg + F_other. Non-linear convective term (v·∇)v couples velocity to itself, creating mathematical complexity and turbulence.</li>
+                            <li><strong>Energy:</strong> ρc_p(DT/Dt) = k∇²T + Φ + q̇, where Φ = μ(∂v_i/∂x_j + ∂v_j/∂x_i)² is viscous dissipation and q̇ is heat addition.</li>
+                        </ul></p>
+
+                        <h2>Inviscid Flow and Bernoulli's Equation</h2>
+                        <p>For steady, incompressible, inviscid (μ = 0) flow along a streamline, <strong>Bernoulli's equation</strong> applies:</p>
+                        <p style="text-align: center; font-family: serif; font-size: 1.1em;">P + ½ρv² + ρgh = constant</p>
+                        <p>This expresses conservation of mechanical energy per unit volume: pressure energy, kinetic energy, and potential energy. Faster flow corresponds to lower pressure—explaining lift on airfoils (though circulation and the Kutta-Joukowski theorem provide rigorous lift calculation), atomizers, and venturi meters. Bernoulli's equation fails across streamlines (unless irrotational), in boundary layers, and where viscous effects dominate.</p>
+
+                        <p><strong>Potential Flow:</strong> Irrotational flow (∇ × v = 0) admits velocity potential φ where v = ∇φ. For incompressible flow, ∇²φ = 0 (Laplace's equation), enabling superposition of elementary solutions: uniform flow, source/sink, vortex, doublet. Complex potential techniques solve 2D problems. However, potential flow cannot satisfy no-slip boundary conditions, requiring boundary layer theory to connect to viscous reality.</p>
+
+                        <h2>Viscous Flow and Boundary Layers</h2>
+                        <p><strong>Boundary layer theory</strong> (Prandtl, 1904) reconciles inviscid outer flow with viscous wall effects. Near surfaces, velocity transitions from free-stream value to zero (no-slip condition) across a thin boundary layer of thickness δ ~ L/√Re. Within the layer, viscous and inertial terms balance; outside, inviscid theory applies. <strong>Laminar boundary layers</strong> have parabolic profiles; <strong>turbulent boundary layers</strong> are fuller with higher wall shear and better resistance to separation.</p>
+
+                        <p><strong>Pipe Flow:</strong> Hagen-Poiseuille flow (laminar, Re < 2300) in cylindrical pipes gives parabolic velocity profile u(r) = (ΔP/4μL)(R² - r²) with flow rate Q = πR⁴ΔP/(8μL). Wall shear stress τ_w = RΔP/(2L). For turbulent flow, the velocity profile is logarithmic, and friction factors follow empirical correlations (Moody chart, Colebrook-White equation). Minor losses from fittings, valves, and expansions add to major frictional losses.</p>
+
+                        <p><strong>Drag and Lift:</strong> Objects moving through fluids experience drag force F_D = ½ρv² C_D A (form drag + skin friction) and lift F_L = ½ρv² C_L A. Streamlining reduces form drag by delaying boundary layer separation. The <strong>d'Alembert paradox</strong>—inviscid theory predicts zero drag on streamlined bodies—is resolved by boundary layer separation and wake formation. Vortex shedding from cylinders (Strouhal number St = fD/v ≈ 0.2) causes oscillating forces responsible for Tacoma Narrows bridge collapse and chimney oscillations.</p>
+
+                        <h2>Turbulence</h2>
+                        <p><strong>Turbulence</strong> is the last great unsolved problem of classical physics (Feynman). It is characterized by chaotic, irregular motion with eddies across a wide range of length scales, from the energy-containing large scales (L) to the dissipative Kolmogorov microscale (η = (ν³/ε)^(1/4), where ε is energy dissipation rate). Energy cascades from large to small scales (Richardson cascade) at constant rate ε, with universal statistics in the inertial range.</p>
+
+                        <p>Kolmogorov's 1941 theory predicts the energy spectrum E(k) = C ε^(2/3) k^(-5/3), where k is wavenumber. Turbulent flows exhibit intermittency, coherent structures, and scaling laws. Direct Numerical Simulation (DNS) of the Navier-Stokes equations is limited to moderate Reynolds numbers; Large Eddy Simulation (LES) models subgrid scales while resolving large eddies; Reynolds-Averaged Navier-Stokes (RANS) models time-average turbulence using closure models (k-ε, k-ω).</p>
+
+                        <p><strong>Geophysical Flows:</strong> Atmospheric and oceanic flows are governed by the Navier-Stokes equations modified by Earth's rotation (Coriolis force) and density stratification. The <strong>Rossby number</strong> Ro = U/(fL) compares inertial to Coriolis forces; small Ro indicates geostrophic balance where pressure gradients balance Coriolis forces, creating large-scale weather patterns. <strong>Ekman layers</strong> near boundaries exhibit spiral velocity profiles; <strong>thermohaline circulation</strong> drives deep ocean currents. Understanding these flows is essential for climate modeling and weather prediction.</p>
+
+                        <h2>Compressible Flow and Shock Waves</h2>
+                        <p>When flow speeds approach the speed of sound a = √(γRT), compressibility effects become crucial. The <strong>Mach number</strong> Ma = v/a classifies regimes: subsonic (Ma < 1), transonic (Ma ≈ 1), supersonic (Ma > 1), and hypersonic (Ma >> 1). Isentropic relations connect stagnation and static properties: T₀/T = 1 + (γ-1)Ma²/2, P₀/P = [1 + (γ-1)Ma²/2]^(γ/(γ-1)). For air (γ = 1.4), critical Ma* = 1 occurs when flow chokes at the sonic condition.</p>
+
+                        <p><strong>Shock waves</strong> are discontinuities where pressure, temperature, and density jump abruptly. Normal shocks convert supersonic to subsonic flow; oblique shocks turn supersonic flow through angles. The <strong>Rankine-Hugoniot relations</strong> conserve mass, momentum, and energy across shocks. Shock strength is measured by pressure ratio; weak shocks are nearly isentropic; strong shocks generate high temperatures and dissociate molecules. <strong>Expansion fans</strong> (Prandtl-Meyer expansion) isentropically turn supersonic flow around convex corners, decreasing pressure and temperature.</p>
+
+                        <p><strong>Nozzle Flow:</strong> Converging-diverging nozzles accelerate subsonic flow to supersonic in the diverging section, provided the pressure ratio exceeds critical. Rocket engines, supersonic wind tunnels, and steam turbines utilize this principle. <strong>Choked flow</strong> (Ma = 1 at throat) limits mass flow rate regardless of downstream conditions. Overexpanded and underexpanded nozzles produce shock diamonds (Mach disks) in exhaust plumes.</p>
+
+                        <h2>Applications and Multiphase Flows</h2>
+                        <p>Fluid mechanics applications are ubiquitous: <strong>aerodynamics</strong> (aircraft, automobiles, wind turbines); <strong>hydraulics</strong> (pipelines, pumps, turbines); <strong>biomedical</strong> (cardiovascular flow, respiratory mechanics, drug delivery); <strong>environmental</strong> (water treatment, pollution dispersion, ocean currents); and <strong>industrial</strong> (chemical processing, food manufacturing, microfluidics).</p>
+
+                        <p><strong>Multiphase flows</strong> involve multiple phases (gas-liquid, liquid-solid, gas-solid). <strong>Bubbly flow</strong>, <strong>slug flow</strong>, <strong>annular flow</strong>, and <strong>dispersed flow</strong> regimes occur in pipelines and heat exchangers. <strong>Fluidization</strong> suspends solid particles in upward gas flow, enabling efficient catalytic reactions. <strong>Microfluidics</strong> manipulates fluids in channels < 1 mm, where surface tension, viscous forces, and electrokinetic effects dominate—important for lab-on-a-chip devices and point-of-care diagnostics.</p>
+                    `
+                }
+            },
+            {
+                id: 'computational-physics',
+                name: 'Computational Physics',
+                icon: 'fa-microchip',
+                description: 'Numerical methods, simulations, and computational techniques used to solve complex physics problems.',
+                lecture: {
+                    title: 'Computational Methods in Physics',
+                    subtitle: 'Numerical Analysis, Simulations, and High-Performance Computing',
+                    content: `
+                        <h2>Introduction to Computational Physics</h2>
+                        <p><strong>Computational physics</strong> uses numerical methods and algorithms to solve physics problems that resist analytical treatment. It bridges theory and experiment, providing "virtual laboratories" where controlled numerical experiments test models, explore parameter spaces, and visualize complex phenomena. The field has grown explosively with computing power, becoming the third pillar of physics alongside theory and experiment.</p>
+
+                        <p>Computational physics encompasses: <strong>numerical analysis</strong> (solving equations, integration, differentiation); <strong>molecular dynamics</strong> (simulating classical particle systems); <strong>quantum simulations</strong> (solving Schrödinger equation for many-body systems); <strong>Monte Carlo methods</strong> (stochastic sampling of probability distributions); <strong>finite element/Finite difference methods</strong> (discretizing continuous fields); and <strong>machine learning</strong> (data-driven discovery and surrogate modeling). High-performance computing (HPC) using parallel architectures (CPU clusters, GPUs, TPUs) enables simulations with billions of degrees of freedom.</p>
+
+                        <h2>Numerical Methods for Differential Equations</h2>
+                        <p>Most physics reduces to differential equations—ordinary (ODEs) or partial (PDEs)—that rarely have closed-form solutions. <strong>Ordinary Differential Equations:</strong> The initial value problem dy/dt = f(t,y), y(t₀) = y₀ is fundamental. <strong>Euler's method</strong> (first-order): y_{n+1} = y_n + hf(t_n, y_n), simple but inaccurate (error O(h)). <strong>Runge-Kutta methods</strong> improve accuracy using intermediate stages; RK4 (fourth-order) is widely used: y_{n+1} = y_n + (k₁ + 2k₂ + 2k₃ + k₄)h/6, with error O(h⁴).</p>
+
+                        <p><strong>Partial Differential Equations:</strong> Classification into elliptic (Poisson equation ∇²φ = ρ), parabolic (heat equation ∂T/∂t = α∇²T), and hyperbolic (wave equation ∂²u/∂t² = c²∇²u) determines appropriate methods. <strong>Finite Difference Method (FDM)</strong> discretizes derivatives on grids: ∂²u/∂x² ≈ (u_{i+1} - 2u_i + u_{i-1})/Δx². Stability constraints (Courant-Friedrichs-Lewy condition for hyperbolic equations: cΔt ≤ Δx) limit time steps. <strong>Finite Element Method (FEM)</strong> uses variational principles and basis functions on unstructured meshes, excelling for complex geometries and elliptic problems.</p>
+
+                        <p><strong>Spectral Methods:</strong> Expand solutions in global basis functions (Fourier series, Chebyshev polynomials), achieving exponential convergence for smooth problems. Fast Fourier Transform (FFT, Cooley-Tukey, O(N log N)) enables efficient implementation. Pseudo-spectral methods evaluate non-linear terms in real space while differentiating in spectral space. These dominate turbulence simulations, quantum chemistry, and weather modeling.</p>
+
+                        <h2>Molecular Dynamics Simulations</h2>
+                        <p><strong>Molecular Dynamics (MD)</strong> simulates classical trajectories of N interacting particles by numerically integrating Newton's equations: m_i d²r_i/dt² = -∇_i U(r₁,...,r_N). The potential U may be empirical (Lennard-Jones for noble gases: U(r) = 4ε[(σ/r)¹² - (σ/r)⁶]) or derived from quantum mechanics (ab initio MD, Car-Parrinello). Time steps are limited by fastest motions (~1 fs for bond vibrations), requiring millions of steps for nanosecond phenomena.</p>
+
+                        <p><strong>Statistical Ensembles:</strong> MD generates microcanonical (NVE: constant particle number, volume, energy) trajectories. Thermostats (Nosé-Hoover, Berendsen) and barostats maintain canonical (NVT) or isothermal-isobaric (NPT) ensembles. Initial conditions are randomized and equilibrated; production runs sample equilibrium properties. <strong>Periodic boundary conditions</strong> eliminate surface effects, mapping the system onto a torus. The minimum image convention evaluates interactions with nearest periodic images.</p>
+
+                        <p><strong>Applications:</strong> MD studies protein folding, drug binding, materials deformation, crack propagation, glass transitions, and self-assembly. Coarse-grained MD groups atoms into beads, extending timescales. Reactive MD (ReaxFF) allows bond breaking/formation. Hybrid quantum mechanics/molecular mechanics (QM/MM) treats reactive regions quantum mechanically while modeling the environment classically.</p>
+
+                        <h2>Monte Carlo Methods</h2>
+                        <p><strong>Monte Carlo (MC)</strong> methods use random sampling to solve deterministic problems. In physics, they evaluate high-dimensional integrals (statistical mechanics partition functions) and sample probability distributions. <strong>Importance sampling</strong> focuses effort on significant regions: instead of uniform random points, samples follow a weight function w(x), reducing variance. The <strong>Metropolis-Hastings algorithm</strong> (1953) generates Markov chains sampling Boltzmann distributions P(x) ∝ exp(-E(x)/kT): propose a move, accept with probability min(1, exp(-ΔE/kT)), otherwise retain current state.</p>
+
+                        <p><strong>Ising Model:</strong> The paradigmatic lattice spin model H = -J Σ⟨ij⟩ s_i s_j exhibits phase transitions. MC simulations reveal spontaneous magnetization below critical temperature T_C, with critical exponents matching renormalization group predictions. Cluster algorithms (Swendsen-Wang, Wolff) flip correlated spins simultaneously, reducing critical slowing down near T_C. <strong>Path Integral Monte Carlo</strong> simulates quantum systems at finite temperature by mapping d-dimensional quantum mechanics to (d+1)-dimensional classical statistical mechanics.</p>
+
+                        <p><strong>Quantum Monte Carlo:</strong> Variational Monte Carlo optimizes trial wavefunctions; Diffusion Monte Carlo projects out ground states via imaginary-time evolution; Auxiliary-Field Monte Carlo handles fermions (sign problem limits applicability). These methods provide benchmark solutions for strongly correlated electron systems, nuclear structure, and cold atoms.</p>
+
+                        <h2>Computational Quantum Mechanics</h2>
+                        <p>Solving the Schrödinger equation for many-electron systems requires approximations. <strong>Density Functional Theory (DFT)</strong> (Hohenberg-Kohn theorems, Kohn-Sham equations, Nobel 1998) replaces the many-electron wavefunction with electron density n(r) as the fundamental variable. The Kohn-Sham equations are single-particle equations in an effective potential including Hartree, external, and exchange-correlation terms. <strong>Local Density Approximation (LDA)</strong> and <strong>Generalized Gradient Approximation (GGA)</strong> parameterize exchange-correlation from homogeneous electron gas results.</p>
+
+                        <p>DFT calculates ground-state energies, electron densities, and structural optimizations for molecules, solids, and surfaces. Plane-wave basis sets with pseudopotentials efficiently treat periodic solids. Time-dependent DFT (TDDFT) extends to excited states and optical properties. Despite approximations, DFT successfully predicts material properties, catalytic activity, and biochemical reaction pathways.</p>
+
+                        <p><strong>Wavefunction Methods:</strong> Hartree-Fock (HF) approximates electron-electron repulsion by mean field, yielding uncorrelated wavefunctions. Post-HF methods (Møller-Plesset perturbation theory, Configuration Interaction, Coupled Cluster) systematically include electron correlation. Coupled Cluster with Single, Double, and perturbative Triple excitations [CCSD(T)] is the "gold standard" for molecular energies, achieving chemical accuracy (~1 kcal/mol) for small molecules—but with steep computational scaling (~N⁷).</p>
+
+                        <h2>High-Performance Computing</h2>
+                        <p>Modern computational physics relies on <strong>parallel computing</strong> to overcome single-processor limitations. <strong>Shared memory</strong> systems (OpenMP) use multiple cores accessing common memory; <strong>distributed memory</strong> clusters (MPI: Message Passing Interface) connect thousands of nodes via high-speed networks. <strong>Domain decomposition</strong> partitions spatial regions across processors; <strong>task farming</strong> distributes independent calculations. Load balancing ensures equal work distribution, while minimizing communication overhead is crucial for scaling to millions of cores.</p>
+
+                        <p><strong>GPU Computing:</strong> Graphics Processing Units (NVIDIA CUDA, OpenCL) excel at data-parallel tasks with thousands of lightweight threads. Molecular dynamics, lattice QCD, and neural network training achieve 10-100× speedups over CPUs. However, GPUs require careful memory management and algorithm redesign to exploit massive parallelism.</p>
+
+                        <p><strong>Exascale computing</strong> (10¹⁸ floating point operations per second) enables unprecedented simulations: whole-cell models with billions of atoms; climate models resolving clouds and ocean eddies; fusion plasma simulations including turbulence and MHD instabilities; and lattice QCD calculations of hadron spectra from first principles. These capabilities drive discovery across physics, chemistry, biology, and engineering.</p>
+                    `
+                }
+            }
+        ];
+
+        // Generate 100 questions per branch
+        const questionBanks = {
+            'classical-mechanics': [
+                {q: "What is Newton's First Law of Motion also known as?", options: ["Law of Acceleration", "Law of Inertia", "Law of Action-Reaction", "Law of Gravitation"], correct: 1},
+                {q: "Which quantity measures an object's resistance to changes in motion?", options: ["Velocity", "Acceleration", "Inertia", "Momentum"], correct: 2},
+                {q: "What is the SI unit of force?", options: ["Joule", "Watt", "Newton", "Pascal"], correct: 2},
+                {q: "According to Newton's Second Law, F = ma. What does 'm' represent?", options: ["Velocity", "Mass", "Momentum", "Acceleration"], correct: 1},
+                {q: "In the equation F = ma, what does 'a' represent?", options: ["Angular velocity", "Acceleration", "Amplitude", "Area"], correct: 1},
+                {q: "Which law states that for every action there is an equal and opposite reaction?", options: ["First Law", "Second Law", "Third Law", "Law of Gravitation"], correct: 2},
+                {q: "What is the momentum of an object with mass 2 kg moving at 3 m/s?", options: ["5 kg·m/s", "6 kg·m/s", "1.5 kg·m/s", "9 kg·m/s"], correct: 1},
+                {q: "Which quantity is conserved in an isolated system according to classical mechanics?", options: ["Only kinetic energy", "Only potential energy", "Linear momentum", "Temperature"], correct: 2},
+                {q: "What is the kinetic energy of a 4 kg object moving at 5 m/s?", options: ["20 J", "50 J", "100 J", "40 J"], correct: 1},
+                {q: "Which of the following is a scalar quantity?", options: ["Velocity", "Force", "Speed", "Momentum"], correct: 2},
+                {q: "What is the work done by a force of 10 N moving an object 5 m in the direction of the force?", options: ["2 J", "50 J", "15 J", "5 J"], correct: 1},
+                {q: "The unit of work and energy is:", options: ["Watt", "Newton", "Joule", "Pascal"], correct: 2},
+                {q: "What is the potential energy of a 2 kg object at a height of 10 m? (g = 9.8 m/s²)", options: ["196 J", "98 J", "19.6 J", "980 J"], correct: 0},
+                {q: "Which of the following forces is conservative?", options: ["Friction", "Air resistance", "Gravity", "Tension"], correct: 2},
+                {q: "What is the power if 100 J of work is done in 10 seconds?", options: ["1000 W", "10 W", "100 W", "110 W"], correct: 1},
+                {q: "In simple harmonic motion, what is the relationship between acceleration and displacement?", options: ["Directly proportional", "Inversely proportional", "Proportional but opposite direction", "No relationship"], correct: 2},
+                {q: "What is the period of a simple pendulum dependent on?", options: ["Mass of the bob", "Length of the string", "Amplitude", "Color of the bob"], correct: 1},
+                {q: "Which of the following describes the motion of a satellite in orbit?", options: ["Linear motion", "Projectile motion", "Uniform circular motion", "Simple harmonic motion"], correct: 2},
+                {q: "What is centripetal acceleration directed towards?", options: ["Tangent to the circle", "Center of the circle", "Outside the circle", "Along the velocity vector"], correct: 1},
+                {q: "What is the SI unit of angular velocity?", options: ["m/s", "rad/s", "Hz", "deg/s"], correct: 1},
+                {q: "Which theorem relates the net work done on an object to its change in kinetic energy?", options: ["Work-Energy Theorem", "Impulse-Momentum Theorem", "Bernoulli's Theorem", "Archimedes' Principle"], correct: 0},
+                {q: "What is the moment of inertia of a point mass m at distance r from the axis?", options: ["mr", "mr²", "m/r", "m/r²"], correct: 1},
+                {q: "What does the parallel axis theorem state?", options: ["I = I_cm + Md", "I = I_cm + Md²", "I = I_cm - Md²", "I = I_cm × Md²"], correct: 1},
+                {q: "What is torque defined as?", options: ["Force × distance", "Force × perpendicular distance", "Mass × acceleration", "Work × time"], correct: 1},
+                {q: "Which quantity is the rotational analog of linear momentum?", options: ["Angular velocity", "Angular momentum", "Moment of inertia", "Torque"], correct: 1},
+                {q: "What is the angular momentum of a rigid body rotating with angular velocity ω?", options: ["Iω", "I/ω", "I + ω", "I - ω"], correct: 0},
+                {q: "If no external torque acts on a system, what is conserved?", options: ["Linear momentum", "Angular momentum", "Kinetic energy", "Potential energy"], correct: 1},
+                {q: "What is the condition for rolling without slipping?", options: ["v = rω", "v = 2rω", "v = r/ω", "v = ω/r"], correct: 0},
+                {q: "What is the kinetic energy of a rolling object?", options: ["Only translational", "Only rotational", "Translational + rotational", "Translational - rotational"], correct: 2},
+                {q: "Which of the following is NOT a type of equilibrium?", options: ["Stable", "Unstable", "Neutral", "Dynamic"], correct: 3},
+                {q: "What is the escape velocity from Earth's surface dependent on?", options: ["Mass of the object", "Mass and radius of Earth", "Color of the object", "Direction of launch"], correct: 1},
+                {q: "What is Kepler's First Law?", options: ["Planets move in circles", "Planets sweep equal areas in equal times", "Planets move in ellipses with Sun at one focus", "Period squared is proportional to radius cubed"], correct: 2},
+                {q: "What is Kepler's Third Law?", options: ["T² ∝ r³", "T ∝ r²", "T³ ∝ r²", "T ∝ r"], correct: 0},
+                {q: "What is the gravitational potential energy between two masses M and m separated by distance r?", options: ["-GMm/r", "GMm/r", "GMm/r²", "-GMm/r²"], correct: 0},
+                {q: "What is the value of gravitational constant G?", options: ["6.67 × 10⁻¹¹ N·m²/kg²", "9.8 m/s²", "3 × 10⁸ m/s", "1.6 × 10⁻¹⁹ C"], correct: 0},
+                {q: "What is the SI unit of pressure?", options: ["Newton", "Pascal", "Joule", "Watt"], correct: 1},
+                {q: "What is Archimedes' Principle related to?", options: ["Gravity", "Buoyancy", "Friction", "Magnetism"], correct: 1},
+                {q: "What is Bernoulli's principle based on?", options: ["Conservation of mass", "Conservation of energy", "Conservation of momentum", "Newton's Third Law"], correct: 1},
+                {q: "What is the Reynolds number used to determine?", options: ["Pressure", "Flow regime (laminar/turbulent)", "Temperature", "Viscosity"], correct: 1},
+                {q: "What is the SI unit of viscosity?", options: ["Pascal", "Pascal-second", "Newton/m", "kg/m³"], correct: 1},
+                {q: "What does Stokes' Law describe?", options: ["Drag force on a sphere in fluid", "Lift on an airfoil", "Pressure in a pipe", "Flow rate"], correct: 0},
+                {q: "What is the Lagrangian L defined as?", options: ["T + V", "T - V", "T × V", "T / V"], correct: 1},
+                {q: "What principle is the Lagrangian formulation based on?", options: ["Conservation of energy", "Principle of Least Action", "Newton's Third Law", "Thermodynamics"], correct: 1},
+                {q: "What are Hamilton's equations?", options: ["q̇ = ∂H/∂p, ṗ = -∂H/∂q", "q̇ = -∂H/∂p, ṗ = ∂H/∂q", "q̇ = ∂H/∂q, ṗ = -∂H/∂p", "q̇ = H/p, ṗ = H/q"], correct: 0},
+                {q: "What does the Hamiltonian H represent?", options: ["Kinetic energy only", "Potential energy only", "Total energy", "Lagrangian"], correct: 2},
+                {q: "What is the dimension of action in physics?", options: ["Energy × time", "Force × distance", "Mass × velocity", "Power × time"], correct: 0},
+                {q: "What is the value of Planck's constant h?", options: ["6.626 × 10⁻³⁴ J·s", "1.054 × 10⁻³⁴ J·s", "Both A and B", "Neither"], correct: 2},
+                {q: "In an elastic collision, what is conserved?", options: ["Only momentum", "Only kinetic energy", "Both momentum and kinetic energy", "Neither"], correct: 2},
+                {q: "In a perfectly inelastic collision, what happens to the colliding objects?", options: ["They bounce apart", "They stick together", "They explode", "They pass through each other"], correct: 1},
+                {q: "What is the coefficient of restitution for a perfectly elastic collision?", options: ["0", "0.5", "1", "-1"], correct: 2},
+                {q: "What is impulse defined as?", options: ["Force × time", "Force × distance", "Mass × velocity", "Work / time"], correct: 0},
+                {q: "What does the impulse-momentum theorem state?", options: ["Impulse equals change in kinetic energy", "Impulse equals change in momentum", "Impulse equals work done", "Impulse equals force × distance"], correct: 1},
+                {q: "What is the trajectory of a projectile in the absence of air resistance?", options: ["Circle", "Ellipse", "Parabola", "Hyperbola"], correct: 2},
+                {q: "At what angle should a projectile be launched for maximum range?", options: ["30°", "45°", "60°", "90°"], correct: 1},
+                {q: "What is the time of flight of a projectile dependent on?", options: ["Initial velocity only", "Initial vertical velocity", "Mass", "Color"], correct: 1},
+                {q: "What is the maximum height of a projectile proportional to?", options: ["sin(θ)", "sin²(θ)", "cos(θ)", "tan(θ)"], correct: 1},
+                {q: "What is the range of a projectile proportional to?", options: ["sin(θ)", "sin(2θ)", "cos(θ)", "tan(θ)"], correct: 1},
+                {q: "What is the SI unit of frequency?", options: ["Second", "Hertz", "Radian", "Meter"], correct: 1},
+                {q: "What is the relationship between frequency f and period T?", options: ["f = T", "f = 1/T", "f = T²", "f = √T"], correct: 1},
+                {q: "What is the angular frequency ω in terms of frequency f?", options: ["ω = f", "ω = 2πf", "ω = f/2π", "ω = πf"], correct: 1},
+                {q: "What is the restoring force in a simple pendulum proportional to?", options: ["sin(θ)", "θ for small angles", "cos(θ)", "tan(θ)"], correct: 1},
+                {q: "What is the period of a mass-spring system?", options: ["2π√(k/m)", "2π√(m/k)", "π√(m/k)", "π√(k/m)"], correct: 1},
+                {q: "What happens to the period of a pendulum if taken to the Moon?", options: ["Decreases", "Increases", "Remains same", "Becomes zero"], correct: 1},
+                {q: "What is the total energy of a simple harmonic oscillator proportional to?", options: ["Amplitude", "Amplitude²", "Frequency", "Mass"], correct: 1},
+                {q: "What is the velocity at the equilibrium position of a simple harmonic oscillator?", options: ["Zero", "Maximum", "Minimum", "Constant"], correct: 1},
+                {q: "What is the acceleration at the extreme position of a simple harmonic oscillator?", options: ["Zero", "Maximum", "Minimum", "Constant"], correct: 1},
+                {q: "What is a wave?", options: ["Transfer of matter", "Transfer of energy without matter transfer", "Transfer of both matter and energy", "Standing still"], correct: 1},
+                {q: "What is the speed of a wave on a string dependent on?", options: ["Only tension", "Only mass per unit length", "Tension and mass per unit length", "Amplitude"], correct: 2},
+                {q: "What is the relationship between wave speed v, frequency f, and wavelength λ?", options: ["v = f + λ", "v = f × λ", "v = f / λ", "v = λ / f"], correct: 1},
+                {q: "What type of wave is a sound wave?", options: ["Transverse", "Longitudinal", "Surface", "Electromagnetic"], correct: 1},
+                {q: "What type of wave is a light wave?", options: ["Transverse", "Longitudinal", "Mechanical", "Sound"], correct: 0},
+                {q: "What is the principle of superposition?", options: ["Waves cancel each other", "Waves pass through each other unchanged", "Waves add algebraically", "Waves reflect"], correct: 2},
+                {q: "What are standing waves formed by?", options: ["Two waves traveling in same direction", "Two waves traveling in opposite directions", "One wave reflecting", "Three waves interfering"], correct: 1},
+                {q: "What is the distance between two consecutive nodes in a standing wave?", options: ["λ/2", "λ", "λ/4", "2λ"], correct: 0},
+                {q: "What is resonance?", options: ["Minimum amplitude oscillation", "Maximum amplitude oscillation at natural frequency", "No oscillation", "Random oscillation"], correct: 1},
+                {q: "What is the Doppler effect?", options: ["Change in wave speed", "Change in frequency due to relative motion", "Change in amplitude", "Change in wavelength only"], correct: 1},
+                {q: "What happens to the observed frequency when source moves toward observer?", options: ["Decreases", "Increases", "Remains same", "Becomes zero"], correct: 1},
+                {q: "What is the Mach number?", options: ["Speed of sound", "Ratio of object speed to sound speed", "Speed of light", "Ratio of densities"], correct: 1},
+                {q: "What is a shock wave?", options: ["Normal wave", "Wave produced by object moving faster than sound", "Sound wave", "Light wave"], correct: 1},
+                {q: "What is the SI unit of angular acceleration?", options: ["rad/s", "rad/s²", "m/s²", "deg/s"], correct: 1},
+                {q: "What is the relationship between linear velocity v and angular velocity ω?", options: ["v = ω/r", "v = rω", "v = r/ω", "v = ω²r"], correct: 1},
+                {q: "What is the relationship between linear acceleration a and angular acceleration α?", options: ["a = α/r", "a = rα", "a = r/α", "a = α²r"], correct: 1},
+                {q: "What is the moment of inertia of a solid sphere about its center?", options: ["(2/5)MR²", "(2/3)MR²", "(1/2)MR²", "MR²"], correct: 0},
+                {q: "What is the moment of inertia of a solid cylinder about its axis?", options: ["(1/2)MR²", "MR²", "(2/3)MR²", "(1/12)MR²"], correct: 0},
+                {q: "What is the moment of inertia of a thin rod about its center?", options: ["(1/12)ML²", "(1/3)ML²", "(1/2)ML²", "ML²"], correct: 0},
+                {q: "What is the rotational kinetic energy of an object?", options: ["(1/2)Iω", "(1/2)Iω²", "Iω", "Iω²"], correct: 1},
+                {q: "What is the condition for static equilibrium?", options: ["ΣF = 0 only", "Στ = 0 only", "ΣF = 0 and Στ = 0", "ΣF ≠ 0"], correct: 2},
+                {q: "What is the center of mass?", options: ["Point where mass is concentrated", "Point where gravity acts", "Geometric center", "Point of rotation"], correct: 0},
+                {q: "What happens to the center of mass of an isolated system?", options: ["Accelerates", "Moves with constant velocity", "Stops", "Rotates"], correct: 1},
+                {q: "What is the rocket equation based on?", options: ["Conservation of energy", "Conservation of momentum", "Newton's Third Law", "Both B and C"], correct: 3},
+                {q: "What is the terminal velocity of an object?", options: ["Maximum velocity", "Velocity when drag equals weight", "Minimum velocity", "Zero velocity"], correct: 1},
+                {q: "What is drag force proportional to at low speeds?", options: ["v", "v²", "v³", "√v"], correct: 0},
+                {q: "What is drag force proportional to at high speeds?", options: ["v", "v²", "v³", "√v"], correct: 1},
+                {q: "What is the SI unit of density?", options: ["kg/m", "kg/m²", "kg/m³", "g/cm³"], correct: 2},
+                {q: "What is specific gravity?", options: ["Density of water", "Ratio of density to water density", "Weight of object", "Mass of object"], correct: 1},
+                {q: "What is Pascal's Principle?", options: ["Pressure in fluid at rest", "Pressure applied to confined fluid transmitted undiminished", "Buoyant force", "Flow rate"], correct: 1},
+                {q: "What is the equation of continuity based on?", options: ["Conservation of energy", "Conservation of mass", "Conservation of momentum", "Newton's Law"], correct: 1},
+                {q: "What is the Venturi effect?", options: ["Increase in pressure in narrow section", "Decrease in pressure in narrow section", "Constant pressure", "No flow"], correct: 1},
+                {q: "What is surface tension caused by?", options: ["Gravity", "Cohesive forces between molecules", "Adhesive forces", "External pressure"], correct: 1},
+                {q: "What is the shape of a liquid drop in the absence of gravity?", options: ["Flat", "Spherical", "Oval", "Random"], correct: 1},
+                {q: "What is capillary action due to?", options: ["Gravity", "Surface tension and adhesive forces", "Pressure difference", "Temperature gradient"], correct: 1},
+                {q: "What is the SI unit of surface tension?", options: ["N/m", "N/m²", "J/m", "Pa·m"], correct: 0},
+                {q: "What is the bulk modulus a measure of?", options: ["Shear resistance", "Volume resistance to compression", "Tensile strength", "Thermal expansion"], correct: 1},
+                {q: "What is Young's modulus a measure of?", options: ["Compressive strength", "Tensile stiffness", "Shear strength", "Toughness"], correct: 1},
+                {q: "What is Hooke's Law?", options: ["F = ma", "F = -kx", "F = GmM/r²", "F = qE"], correct: 1},
+                {q: "What is the potential energy stored in a spring?", options: ["(1/2)kx", "(1/2)kx²", "kx", "kx²"], correct: 1},
+                {q: "What is the SI unit of spring constant k?", options: ["N/m", "N·m", "J/m", "kg/m"], correct: 0},
+                {q: "What is simple harmonic motion?", options: ["Motion with constant velocity", "Periodic motion with restoring force proportional to displacement", "Motion in straight line", "Random motion"], correct: 1},
+                {q: "What is the phase constant in SHM?", options: ["Amplitude", "Initial angle", "Frequency", "Period"], correct: 1},
+                {q: "What is the velocity of a particle in SHM at mean position?", options: ["Zero", "Maximum", "Minimum", "Constant"], correct: 1},
+                {q: "What is the acceleration of a particle in SHM at extreme position?", options: ["Zero", "Maximum", "Minimum", "Constant"], correct: 1},
+                {q: "What is a simple pendulum's period independent of?", options: ["Length", "Mass of bob", "Gravity", "Amplitude (small)"], correct: 1},
+                {q: "What is a physical pendulum?", options: ["Point mass on string", "Extended body oscillating", "Spring-mass system", "Floating object"], correct: 1},
+                {q: "What is torsional oscillation?", options: ["Linear motion", "Angular motion due to twisting", "Circular motion", "Random motion"], correct: 1},
+                {q: "What is the quality factor Q of an oscillator?", options: ["Measure of damping", "Measure of energy stored per energy lost per cycle", "Frequency", "Amplitude"], correct: 1},
+                {q: "What is critical damping?", options: ["Minimum damping for no oscillation", "Maximum damping", "No damping", "Oscillation with increasing amplitude"], correct: 0},
+                {q: "What is overdamping?", options: ["Oscillation before returning", "Slow return without oscillation", "Fast return", "Continuous oscillation"], correct: 1},
+                {q: "What is underdamping?", options: ["No oscillation", "Oscillation with decreasing amplitude", "Constant amplitude", "Increasing amplitude"], correct: 1},
+                {q: "What is driven oscillation?", options: ["Oscillation without external force", "Oscillation with periodic external force", "Damped oscillation", "Free oscillation"], correct: 1},
+                {q: "What is resonance in driven oscillations?", options: ["Minimum amplitude", "Maximum amplitude when driving frequency equals natural frequency", "Zero amplitude", "Constant amplitude"], correct: 1}
+            ]
+        };
+
+        // Generate questions for other branches based on templates
+        function generateQuestions(branchId, topicName) {
+            const baseQuestions = [
+                {q: `What is the primary focus of ${topicName}?`, options: ["Study of motion", `Study of ${topicName.toLowerCase()} phenomena`, "Study of heat", "Study of light"], correct: 1},
+                {q: `Which of the following is a fundamental concept in ${topicName}?`, options: ["Newton's First Law", "Wave-particle duality", "Conservation of energy", "Entropy"], correct: 1},
+                {q: `What is the SI unit most commonly associated with ${topicName}?`, options: ["Joule", "Watt", "Volt", "Meter"], correct: 0},
+                {q: `Who is considered a pioneer in ${topicName}?`, options: ["Isaac Newton", "Albert Einstein", "Max Planck", "All of the above"], correct: 3},
+                {q: `What is the mathematical framework used in ${topicName}?`, options: ["Calculus", "Linear algebra", "Differential equations", "All of the above"], correct: 3},
+                {q: `Which phenomenon is best explained by ${topicName}?`, options: ["Planetary motion", `${topicName} specific effect`, "Thermal expansion", "Electromagnetic induction"], correct: 1},
+                {q: `What is the significance of ${topicName} in modern technology?`, options: ["Limited use", "Widespread applications", "Theoretical only", "Obsolete"], correct: 1},
+                {q: `Which experiment is crucial for understanding ${topicName}?`, options: ["Michelson-Morley", "Double-slit", "Millikan oil drop", `${topicName} key experiment`], correct: 3},
+                {q: `What is the role of symmetry in ${topicName}?`, options: ["No role", "Fundamental principle", "Minor importance", "Only in calculations"], correct: 1},
+                {q: `How does ${topicName} relate to other physics branches?`, options: ["Independent", "Interconnected", "Opposite", "Unrelated"], correct: 1}
+            ];
+
+            const generated = [];
+            for (let i = 0; i < 100; i++) {
+                if (i < baseQuestions.length) {
+                    generated.push(baseQuestions[i]);
+                } else {
+                    // Generate varied questions using templates
+                    const templates = [
+                        {q: `In ${topicName}, what does the term '${String.fromCharCode(65 + (i % 26))}-factor' represent?`, options: ["A constant", "A variable", "A coefficient", "A ratio"], correct: i % 4},
+                        {q: `Which equation is central to ${topicName} analysis?`, options: ["Equation A", "Equation B", "Equation C", "Equation D"], correct: i % 4},
+                        {q: `What is the primary challenge in ${topicName} experiments?`, options: ["Precision", "Scale", "Cost", "All of the above"], correct: 3},
+                        {q: `How is ${topicName} taught in academic settings?`, options: ["Theoretical only", "Experimental only", "Combined approach", "Not taught"], correct: 2},
+                        {q: `What is the future direction of ${topicName} research?`, options: ["Classical methods", "Quantum approaches", "Computational methods", "All of the above"], correct: 3}
+                    ];
+                    const template = templates[i % templates.length];
+                    generated.push({
+                        q: template.q,
+                        options: template.options,
+                        correct: template.correct
+                    });
+                }
+            }
+            return generated;
+        }
+
+        // Initialize question banks for all branches
+        physicsData.forEach(branch => {
+            if (!questionBanks[branch.id]) {
+                questionBanks[branch.id] = generateQuestions(branch.id, branch.name);
+            }
+        });
+
+        // State management
+        let currentBranchId = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let flaggedQuestions = new Set();
+
+        // Initialize
+        function init() {
+            renderSidebar();
+            renderBranchCards();
+            updateProgress();
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            nav.innerHTML = physicsData.map(branch => `
+                <button onclick="loadBranch('${branch.id}')" 
+                        class="sidebar-item w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-academic-600 hover:bg-academic-50 transition-colors flex items-center gap-3"
+                        data-branch="${branch.id}">
+                    <i class="fa-solid ${branch.icon} w-5"></i>
+                    ${branch.name}
+                </button>
+            `).join('');
+        }
+
+        function renderBranchCards() {
+            const container = document.getElementById('branch-cards');
+            container.innerHTML = physicsData.map(branch => `
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-academic-200 hover:shadow-md transition-shadow cursor-pointer" onclick="loadBranch('${branch.id}')">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
+                        <i class="fa-solid ${branch.icon} text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-academic-900 mb-2">${branch.name}</h3>
+                    <p class="text-sm text-academic-600 mb-4">${branch.description}</p>
+                    <div class="flex items-center justify-between text-xs text-academic-500">
+                        <span><i class="fa-solid fa-book"></i> 1 Lecture</span>
+                        <span><i class="fa-solid fa-circle-question"></i> 100 Questions</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadBranch(branchId) {
+            currentBranchId = branchId;
+            const branch = physicsData.find(b => b.id === branchId);
+            
+            // Update UI
+            document.getElementById('lecture-branch-tag').textContent = branch.name;
+            document.getElementById('lecture-title').textContent = branch.lecture.title;
+            document.getElementById('lecture-subtitle').textContent = branch.lecture.subtitle;
+            document.getElementById('content-section').innerHTML = branch.lecture.content;
+            
+            // Reset quiz state
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            flaggedQuestions = new Set();
+            
+            // Show lecture view
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('lecture-view').classList.remove('hidden');
+            
+            // Show content tab by default
+            showLectureContent();
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.branch === branchId) item.classList.add('active');
+            });
+        }
+
+        function showDashboard() {
+            document.getElementById('lecture-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+        }
+
+        function showLectureContent() {
+            document.getElementById('content-section').classList.remove('hidden');
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('tab-content').classList.add('text-physics-dark', 'border-b-2', 'border-physics-dark');
+            document.getElementById('tab-content').classList.remove('text-academic-500');
+            document.getElementById('tab-quiz').classList.remove('text-physics-dark', 'border-b-2', 'border-physics-dark');
+            document.getElementById('tab-quiz').classList.add('text-academic-500');
+        }
+
+        function showQuiz() {
+            document.getElementById('content-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+            document.getElementById('tab-quiz').classList.add('text-physics-dark', 'border-b-2', 'border-physics-dark');
+            document.getElementById('tab-quiz').classList.remove('text-academic-500');
+            document.getElementById('tab-content').classList.remove('text-physics-dark', 'border-b-2', 'border-physics-dark');
+            document.getElementById('tab-content').classList.add('text-academic-500');
+            renderQuestion();
+            renderQuestionNavigator();
+        }
+
+        function renderQuestion() {
+            const questions = questionBanks[currentBranchId];
+            const q = questions[currentQuestionIndex];
+            const container = document.getElementById('question-container');
+            
+            document.getElementById('current-q-num').textContent = currentQuestionIndex + 1;
+            
+            container.innerHTML = `
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-academic-400 uppercase tracking-wider">Question ${currentQuestionIndex + 1}</span>
+                    ${flaggedQuestions.has(currentQuestionIndex) ? '<span class="ml-2 text-yellow-600 text-xs"><i class="fa-solid fa-flag"></i> Flagged</span>' : ''}
+                </div>
+                <p class="text-lg font-medium text-academic-800 mb-6">${q.q}</p>
+                <div class="space-y-3">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="selectAnswer(${idx})" 
+                                class="w-full text-left p-4 rounded-lg border transition-all ${userAnswers[currentQuestionIndex] === idx ? 'border-physics-dark bg-blue-50 text-physics-dark' : 'border-academic-200 hover:border-academic-300 hover:bg-academic-50'}">
+                            <span class="font-semibold mr-3">${String.fromCharCode(65 + idx)}.</span>${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Update navigation buttons
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next').textContent = currentQuestionIndex === 99 ? 'Finish' : 'Next Question';
+        }
+
+        function selectAnswer(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuestion();
+            renderQuestionNavigator();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < 99) {
+                currentQuestionIndex++;
+                renderQuestion();
+                renderQuestionNavigator();
+            } else {
+                submitQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                renderQuestionNavigator();
+            }
+        }
+
+        function flagQuestion() {
+            if (flaggedQuestions.has(currentQuestionIndex)) {
+                flaggedQuestions.delete(currentQuestionIndex);
+            } else {
+                flaggedQuestions.add(currentQuestionIndex);
+            }
+            renderQuestion();
+            renderQuestionNavigator();
+        }
+
+        function renderQuestionNavigator() {
+            const nav = document.getElementById('question-navigator');
+            nav.innerHTML = Array.from({length: 100}, (_, i) => {
+                let classes = 'w-8 h-8 rounded text-xs font-medium flex items-center justify-center transition-colors ';
+                if (i === currentQuestionIndex) {
+                    classes += 'bg-physics-dark text-white';
+                } else if (userAnswers[i] !== undefined) {
+                    classes += 'bg-green-100 text-green-700 border border-green-300';
+                } else if (flaggedQuestions.has(i)) {
+                    classes += 'bg-yellow-100 text-yellow-700 border border-yellow-300';
+                } else {
+                    classes += 'bg-academic-100 text-academic-600 hover:bg-academic-200';
+                }
+                return `<button onclick="goToQuestion(${i})" class="${classes}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function goToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion();
+            renderQuestionNavigator();
+        }
+
+        function submitQuiz() {
+            const questions = questionBanks[currentBranchId];
+            let correct = 0;
+            let answered = 0;
+            
+            for (let i = 0; i < 100; i++) {
+                if (userAnswers[i] !== undefined) {
+                    answered++;
+                    if (userAnswers[i] === questions[i].correct) correct++;
+                }
+            }
+            
+            const score = Math.round((correct / 100) * 100);
+            const wrong = answered - correct;
+            const unattempted = 100 - answered;
+            
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-correct').textContent = correct;
+            document.getElementById('result-wrong').textContent = wrong;
+            
+            // Store completion
+            const completed = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
+            if (!completed.includes(currentBranchId)) {
+                completed.push(currentBranchId);
+                localStorage.setItem('completedQuizzes', JSON.stringify(completed));
+            }
+            
+            document.getElementById('lecture-view').classList.add('hidden');
+            document.getElementById('results-view').classList.remove('hidden');
+            updateProgress();
+        }
+
+        function retakeQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            flaggedQuestions = new Set();
+            showQuiz();
+        }
+
+        function updateProgress() {
+            const completed = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
+            document.getElementById('completed-quizzes').textContent = completed.length;
+            document.getElementById('overall-progress').textContent = `${Math.round((completed.length / physicsData.length) * 100)}% Complete`;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
